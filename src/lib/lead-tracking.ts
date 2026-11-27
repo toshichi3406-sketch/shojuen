@@ -65,13 +65,28 @@ export function trackLeadEvent(
   try {
     const attribution = getLeadAttribution()
 
-    track(name, {
+    const payload = {
       ...data,
       landingPath: attribution?.landingPath ?? "",
       utmSource: attribution?.utmSource ?? "",
       utmMedium: attribution?.utmMedium ?? "",
       utmCampaign: attribution?.utmCampaign ?? "",
-    })
+    }
+
+    track(name, payload)
+
+    // GA4（NEXT_PUBLIC_GA_MEASUREMENT_ID 設定時のみ読み込まれる）にも同じイベントを送る。
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag
+    if (typeof gtag === "function") {
+      gtag("event", name, {
+        event_location: payload.location,
+        site_locale: payload.locale,
+        landing_path: payload.landingPath,
+        utm_source: payload.utmSource,
+        utm_medium: payload.utmMedium,
+        utm_campaign: payload.utmCampaign,
+      })
+    }
   } catch {
     /* Analytics must never interrupt navigation or inquiry actions. */
   }

@@ -39,6 +39,17 @@ const QUOTE_IMG = chawanAtmosphere.wheelTrimming
 /** CTA：横向き写真（縦写真は帯で見切れるため差し替え） */
 const CTA_IMG = chawanAtmosphere.katakuchiCrates
 
+/** 雰囲気写真の代替テキスト（画像検索・読み上げ用） */
+const sceneAlt = {
+  hero: { ja: "和室から眺める庭", en: "A garden seen from a tatami room", zh: "從和室望出去的庭園" },
+  glaze: { ja: "窯元の釉薬のバケツ", en: "Glaze buckets at the pottery studio", zh: "窯元的釉藥桶" },
+  catalog: { ja: "窯元のケースに並んだ釉薬違いの抹茶椀", en: "Matcha bowls in different glazes, packed in a crate at the kiln", zh: "窯元箱中排列的各色釉抹茶碗" },
+  lead: { ja: "伏せて乾かしている焼成前の茶碗", en: "Unfired bowls drying upside down at the pottery", zh: "倒扣晾乾的未燒製茶碗" },
+  philL: { ja: "つくばいと庭の緑", en: "A stone tsukubai basin in a garden", zh: "庭園中的蹲踞與綠意" },
+  philR: { ja: "盆に載せた抹茶と和菓子", en: "Matcha and a Japanese sweet on a lacquer tray", zh: "托盤上的抹茶與和菓子" },
+  cta: { ja: "窯元の店先に積まれた器のケース", en: "Crates of pottery stacked outside the kiln shop", zh: "堆放在窯元店門口的器物箱" },
+} as const
+
 /** 釉調ごとのスウォッチ（実写がない作風のプレースホルダ表現）。すべて仮の色。 */
 const glaze: Record<
   ChawanColor,
@@ -251,7 +262,7 @@ export function ChawanPageClient() {
       <section className="relative flex min-h-[92vh] items-end overflow-hidden">
         <Image
           src={HERO_IMG}
-          alt=""
+          alt={sceneAlt.hero[locale]}
           fill
           priority
           sizes="100vw"
@@ -293,7 +304,7 @@ export function ChawanPageClient() {
           <div className="relative min-h-[42vh] lg:col-span-5 lg:min-h-full">
             <Image
               src="/images/chawan/workshop-05-glaze-buckets.png"
-              alt=""
+              alt={sceneAlt.glaze[locale]}
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
               className="object-cover"
@@ -337,7 +348,7 @@ export function ChawanPageClient() {
       <section className="relative flex min-h-[58vh] items-end overflow-hidden sm:min-h-[64vh]">
         <Image
           src={CATALOG_IMG}
-          alt=""
+          alt={sceneAlt.catalog[locale]}
           fill
           sizes="100vw"
           className="object-cover"
@@ -493,7 +504,7 @@ export function ChawanPageClient() {
       <section className="relative flex min-h-[78vh] items-end overflow-hidden sm:min-h-[88vh]">
         <Image
           src={LEAD_IMG}
-          alt=""
+          alt={sceneAlt.lead[locale]}
           fill
           sizes="100vw"
           className="object-cover object-center"
@@ -572,7 +583,7 @@ export function ChawanPageClient() {
           <div className="relative min-h-full">
             <Image
               src={PHIL_IMG_L}
-              alt=""
+              alt={sceneAlt.philL[locale]}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover scale-105"
@@ -581,7 +592,7 @@ export function ChawanPageClient() {
           <div className="relative min-h-full">
             <Image
               src={PHIL_IMG_R}
-              alt=""
+              alt={sceneAlt.philR[locale]}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover scale-105"
@@ -636,7 +647,7 @@ export function ChawanPageClient() {
       <section className="relative flex min-h-[62vh] items-center justify-center overflow-hidden sm:min-h-[68vh]">
         <Image
           src={CTA_IMG}
-          alt=""
+          alt={sceneAlt.cta[locale]}
           fill
           sizes="100vw"
           className="object-cover object-center"

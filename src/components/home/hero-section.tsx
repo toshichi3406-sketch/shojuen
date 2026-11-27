@@ -73,14 +73,21 @@ export function HeroSection({ variant = "split", preview = false }: { variant?: 
     <HeroVideo background={background} className={className} reduceMotion={reduceMotion}
       playLabel={{ ja: "動画を再生", en: "Play video", zh: "播放影片" }[locale]} />
   )
-  const copy = (
+  // PC用とスマホ用で同じ文言を2回描画するため、見出し(h1)はスマホ側だけにする。
+  // （Google はスマホ版で評価する。PC側は表示上同じ見た目の div。）
+  const copy = (primary: boolean) => {
+    const Heading = primary ? "h1" : "p"
+    return (
     <div>
         <p className="whitespace-nowrap text-[10px] font-medium uppercase leading-relaxed tracking-[0.2em] text-white/85 sm:text-xs">
           {locale === "ja" ? "MATCHA WHOLESALER, JAPAN" : m.hero.subtagline}
         </p>
-        <h1 className="font-heading mt-5 max-w-3xl text-balance text-3xl font-medium leading-snug tracking-tight text-white sm:text-4xl xl:text-5xl">
+        <Heading
+          className="font-heading mt-5 max-w-3xl text-balance text-3xl font-medium leading-snug tracking-tight text-white sm:text-4xl xl:text-5xl"
+          {...(primary ? {} : { role: "heading", "aria-level": 1 })}
+        >
           {locale === "ja" ? "茶は、産地の物語ごと。" : m.hero.title}
-        </h1>
+        </Heading>
         <p className="mt-6 max-w-2xl text-sm leading-relaxed text-stone-200 sm:text-base">
           {locale === "ja" ? "その物語に共感していただける方と、お取引をしております。" : m.hero.lead}
         </p>
@@ -111,7 +118,8 @@ export function HeroSection({ variant = "split", preview = false }: { variant?: 
           </Link>
         </div>
     </div>
-  )
+    )
+  }
 
   return (
     <div className="bg-stone-950">
@@ -130,7 +138,7 @@ export function HeroSection({ variant = "split", preview = false }: { variant?: 
           </div>
           <div className="relative z-10 hidden min-w-0 flex-1 flex-col justify-center px-6 py-10 sm:px-12 lg:flex lg:px-16 lg:py-8">
             {logo("mb-6 h-auto w-36 self-center sm:w-44 lg:self-start")}
-            {copy}
+            {copy(false)}
           </div>
           <div className="relative z-10 aspect-[9/16] max-h-[calc(100svh-64px)] w-full bg-black lg:h-full lg:max-h-none lg:w-auto lg:shrink-0">
             {video(false, "object-center lg:object-right")}
@@ -139,7 +147,7 @@ export function HeroSection({ variant = "split", preview = false }: { variant?: 
             </div>
           </div>
         </section>
-        <div className="px-6 py-10 lg:hidden">{copy}</div>
+        <div className="px-6 py-10 lg:hidden">{copy(true)}</div>
         </div>
       ) : (
         <>
@@ -151,7 +159,7 @@ export function HeroSection({ variant = "split", preview = false }: { variant?: 
               {logo("h-auto w-[min(65vw,340px)] drop-shadow-xl")}
             </div>
           </section>
-          <div className="relative mx-auto w-full max-w-6xl px-6 py-14 sm:px-12 sm:py-20">{copy}</div>
+          <div className="relative mx-auto w-full max-w-6xl px-6 py-14 sm:px-12 sm:py-20">{copy(true)}</div>
         </>
       )}
     </div>

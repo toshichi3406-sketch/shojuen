@@ -20,13 +20,27 @@ const staticRoutes = [
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const articleRoutes = getPublishedArticles().map(
-    (article) => `/journal/${article.slug}`
+  const published = getPublishedArticles()
+  const articleRoutes = published.map((article) => `/journal/${article.slug}`)
+  const articleDates = new Map(
+    published.map((article) => [`/journal/${article.slug}`, article.publishedAt])
   )
+  const latestArticleDate = published
+    .map((article) => article.publishedAt)
+    .sort()
+    .at(-1)
+
+  // 更新日が確かなページだけ lastModified を付ける（不正確な日付は Google に無視されるため）。
+  const lastModifiedFor = (basePath: string): string | undefined =>
+    articleDates.get(basePath) ??
+    (basePath === "/journal" ? latestArticleDate : undefined)
 
   return [...staticRoutes, ...articleRoutes].flatMap((basePath) =>
     locales.map((locale) => ({
       url: absoluteUrl(localizePath(basePath, locale)),
+      ...(lastModifiedFor(basePath)
+        ? { lastModified: lastModifiedFor(basePath) }
+        : {}),
       alternates: {
         languages: languageAlternates(basePath),
       },

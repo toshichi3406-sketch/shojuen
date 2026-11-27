@@ -5,6 +5,15 @@ import { localizePath, stripLocalePrefix } from "@/i18n/routing"
 
 export const SITE_ORIGIN = "https://www.ochanoshojuen.com"
 
+/** SNS共有時の既定画像（1200×630）。ルート別の画像がなければこれを使う。 */
+export const DEFAULT_OG_IMAGE = "/images/og/og-default.jpg"
+
+const ogImageAlt: Record<Locale, string> = {
+  ja: "産地ごとに色の違う3種類の抹茶",
+  en: "Three Japanese matcha powders from different origins",
+  zh: "來自不同產地的三種日本抹茶",
+}
+
 type SeoText = {
   title: string
   description: string
@@ -189,6 +198,34 @@ const ogLocale: Record<Locale, string> = {
   zh: "zh_TW",
 }
 
+const routeOgImage: Partial<Record<SeoRoute, { url: string; alt: Record<Locale, string> }>> = {
+  wholesale: {
+    url: "/images/og/og-wholesale.jpg",
+    alt: {
+      ja: "鹿児島の茶畑",
+      en: "Tea gardens in Kagoshima, Japan",
+      zh: "日本鹿兒島的茶園",
+    },
+  },
+  chawan: {
+    url: "/images/og/og-chawan.jpg",
+    alt: {
+      ja: "青釉の抹茶椀",
+      en: "Blue-glazed Japanese matcha bowl",
+      zh: "青釉日本抹茶碗",
+    },
+  },
+}
+
+export function getRouteOgImage(route: SeoRoute, locale: Locale) {
+  const image = routeOgImage[route]
+  return image ? { url: image.url, alt: image.alt[locale] } : undefined
+}
+
+export function brandName(locale: Locale): string {
+  return brand[locale]
+}
+
 export function getRouteSeo(route: SeoRoute, locale: Locale): SeoText {
   return routeSeo[route][locale]
 }
@@ -224,6 +261,7 @@ export function buildLocalizedMetadata({
   image?: { url: string; alt: string }
 }): Metadata {
   const canonical = absoluteUrl(publicPathname)
+  const ogImage = image ?? { url: DEFAULT_OG_IMAGE, alt: ogImageAlt[locale] }
   const fullTitle = root ? title : `${title} | ${brand[locale]}`
   const alternateLocale = Object.values(ogLocale).filter(
     (value) => value !== ogLocale[locale]
@@ -250,13 +288,13 @@ export function buildLocalizedMetadata({
       description,
       locale: ogLocale[locale],
       alternateLocale,
-      images: image ? [{ url: image.url, alt: image.alt }] : undefined,
+      images: [{ url: ogImage.url, alt: ogImage.alt }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: image ? [image.url] : undefined,
+      images: [ogImage.url],
     },
   }
 }

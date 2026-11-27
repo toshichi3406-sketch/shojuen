@@ -5,6 +5,9 @@ import { Analytics } from "@vercel/analytics/next"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { SiteHeader } from "@/components/layout/site-header"
 import { Providers } from "@/app/providers"
+import { GoogleAnalytics } from "@/components/analytics/google-analytics"
+import { JsonLd } from "@/components/seo/json-ld"
+import { siteJsonLd } from "@/i18n/structured-data"
 import { htmlLang } from "@/i18n/types"
 import { getSeoRequestContext, getSiteMetadata } from "@/i18n/server"
 
@@ -51,12 +54,14 @@ export default async function RootLayout({
       className={`${notoSans.variable} ${notoSerif.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <JsonLd data={siteJsonLd(locale)} />
         <Providers initialLocale={locale}>
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />
         </Providers>
         <Analytics />
+        <GoogleAnalytics />
       </body>
     </html>
   )

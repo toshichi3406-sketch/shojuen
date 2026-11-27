@@ -3,7 +3,9 @@ import { notFound } from "next/navigation"
 
 import { articles, localize } from "@/data/articles"
 import { getArticleCoverImage } from "@/data/journal-article-media"
+import { JsonLd } from "@/components/seo/json-ld"
 import { buildLocalizedMetadata } from "@/i18n/seo"
+import { articleJsonLd } from "@/i18n/structured-data"
 import { getSeoRequestContext } from "@/i18n/server"
 import { JournalArticleClient } from "./journal-article-client"
 
@@ -28,14 +30,21 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const title = localize(article.title, articleLanguage ?? locale)
   const description = localize(article.excerpt, articleLanguage ?? locale)
 
+  const base = buildLocalizedMetadata({
+    locale,
+    publicPathname,
+    title,
+    description,
+    image: cover ? { url: cover, alt: title } : undefined,
+  })
+
   return {
-    ...buildLocalizedMetadata({
-      locale,
-      publicPathname,
-      title,
-      description,
-      image: cover ? { url: cover, alt: title } : undefined,
-    }),
+    ...base,
+    openGraph: {
+      ...base.openGraph,
+      type: "article",
+      publishedTime: article.publishedAt,
+    },
     robots: article.draft ? { index: false, follow: false } : undefined,
   }
 }
@@ -47,5 +56,27 @@ export default async function JournalArticlePage({ params, searchParams }: Props
 
   const lang = (await searchParams).lang
   const articleLanguage = article.title.ko && (lang === "ko" || lang === "ja" || lang === "en") ? lang : undefined
-  return <JournalArticleClient slug={slug} article={article} articleLanguage={articleLanguage} />
+  const { locale } = await getSeoRequestContext()
+  const cover = getArticleCoverImage(slug)
+
+  return (
+    <>
+      {!article.draft && (
+        <JsonLd
+          data={articleJsonLd({
+            locale,
+            slug,
+            headline: localize(article.title, locale),
+            description: localize(article.excerpt, locale),
+            datePublished: article.publishedAt,
+            image: cover,
+            section: localize(article.category, locale),
+            homeName: { ja: "トップ", en: "Home", zh: "首頁" }[locale],
+            journalName: "JOURNAL",
+          })}
+        />
+      )}
+      <JournalArticleClient slug={slug} article={article} articleLanguage={articleLanguage} />
+    </>
+  )
 }

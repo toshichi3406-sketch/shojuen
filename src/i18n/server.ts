@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers"
 import { LOCALE_COOKIE, parseLocale, type Locale } from "@/i18n/types"
 import {
   buildLocalizedMetadata,
+  getRouteOgImage,
   getRouteSeo,
   siteSeo,
   type SeoRoute,
@@ -57,5 +58,6 @@ export async function getRouteMetadata(route: SeoRoute): Promise<Metadata> {
     publicPathname,
     title: copy.title,
     description: copy.description,
+    image: getRouteOgImage(route, locale),
   })
 }
