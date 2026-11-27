@@ -36,7 +36,10 @@ const geistMono = Geist_Mono({
 export async function generateMetadata(): Promise<Metadata> {
   return {
     ...(await getSiteMetadata()),
-    verification: { google: "6o-4wNCwadTjkJYYFiwerPwJ-iTngPwMncbsbxmkF4g" },
+    verification: {
+      google: "6o-4wNCwadTjkJYYFiwerPwJ-iTngPwMncbsbxmkF4g",
+      other: { "p:domain_verify": "953dd48dc7fb1bd3f38d7f92616e4678" },
+    },
   }
 }
 
