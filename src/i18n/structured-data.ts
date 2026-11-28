@@ -123,7 +123,7 @@ export function articleJsonLd({
         inLanguage: inLanguage[locale],
         datePublished,
         dateModified: dateModified ?? datePublished,
-        image: image ? [absoluteUrl(image)] : [absoluteUrl("/images/og/og-default.jpg")],
+        image: image ? [absoluteUrl(image)] : [absoluteUrl("/images/og/og-tsukubai.jpg")],
         articleSection: section,
         // 別の script ブロックの @id 参照に頼らず、記事内で完結させる
         author: {

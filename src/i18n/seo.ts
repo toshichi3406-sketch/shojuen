@@ -6,12 +6,12 @@ import { localizePath, stripLocalePrefix } from "@/i18n/routing"
 export const SITE_ORIGIN = "https://www.ochanoshojuen.com"
 
 /** SNS共有時の既定画像（1200×630）。ルート別の画像がなければこれを使う。 */
-export const DEFAULT_OG_IMAGE = "/images/og/og-default.jpg"
+export const DEFAULT_OG_IMAGE = "/images/og/og-tsukubai.jpg"
 
 const ogImageAlt: Record<Locale, string> = {
-  ja: "産地ごとに色の違う3種類の抹茶",
-  en: "Three Japanese matcha powders from different origins",
-  zh: "來自不同產地的三種日本抹茶",
+  ja: "竹の筧と、木漏れ日の当たる石のつくばい",
+  en: "A bamboo spout over a stone tsukubai basin in dappled garden light",
+  zh: "竹筧與灑落樹影的石製蹲踞",
 }
 
 type SeoText = {
