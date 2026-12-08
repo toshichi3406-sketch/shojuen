@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/motion/fade-in"
+import { WholesaleCta } from "@/components/layout/wholesale-cta"
 import { buttonVariants } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
@@ -80,6 +81,8 @@ export function HowToPageClient() {
           {m.howToPage.modernBodyAfter}
         </p>
       </FadeIn>
+
+      <WholesaleCta location="how_to_page" className="mt-10" />
 
       <Link
         href={hrefForLocale("/")}

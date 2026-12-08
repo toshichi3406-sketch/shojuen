@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { WholesaleCta } from "@/components/layout/wholesale-cta"
 import { Fragment, useMemo } from "react"
 import { ClockIcon } from "lucide-react"
 
@@ -127,6 +128,9 @@ export function JournalArticleClient({
         </div>
         {!article.draft && <StoryLikeButton key={slug} slug={slug} locale={articleLocale} />}
       </FadeIn>
+      {!article.draft && (
+        <WholesaleCta location="journal_article" className="mt-16" />
+      )}
     </article>
   )
 }

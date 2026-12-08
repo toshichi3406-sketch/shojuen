@@ -24,6 +24,7 @@ import {
 } from "@/data/chawan-catalog"
 import { getContactEmail } from "@/data/site-contact"
 import { FadeIn, FadeInItem, FadeInStagger } from "@/components/motion/fade-in"
+import { WholesaleCta } from "@/components/layout/wholesale-cta"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useLanguage } from "@/i18n/language-context"
@@ -642,6 +643,11 @@ export function ChawanPageClient() {
           </div>
         </div>
       </section>
+
+      {/* ── Wholesale (shops & cafés) ───────────────────────── */}
+      <div className="mx-auto max-w-6xl px-6 pb-24 sm:pb-28">
+        <WholesaleCta location="chawan_page" topic="bowls" tone="dark" />
+      </div>
 
       {/* ── CTA (full-bleed landscape) ───────────────────────── */}
       <section className="relative flex min-h-[62vh] items-center justify-center overflow-hidden sm:min-h-[68vh]">

@@ -8,6 +8,7 @@ import { producers } from "@/data/producers"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { FadeIn } from "@/components/motion/fade-in"
+import { WholesaleCta } from "@/components/layout/wholesale-cta"
 import { cn } from "@/lib/utils"
 import { useLanguage } from "@/i18n/language-context"
 import { siteImages } from "@/data/site-images"
@@ -146,6 +147,8 @@ export function ProducersPageClient() {
             </article>
           ))}
         </div>
+
+        <WholesaleCta location="producers_page" className="mb-20 sm:mb-28" />
       </div>
     </div>
   )

@@ -4,6 +4,7 @@ import Image from "next/image"
 
 import { MatchaEncyclopediaCh0 } from "@/components/the-matcha/matcha-encyclopedia-ch0"
 import { FadeIn } from "@/components/motion/fade-in"
+import { WholesaleCta } from "@/components/layout/wholesale-cta"
 import { useLanguage } from "@/i18n/language-context"
 import { siteImages } from "@/data/site-images"
 
@@ -45,6 +46,10 @@ export function TheMatchaPageClient() {
       </div>
 
       <MatchaEncyclopediaCh0 />
+
+      <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-28">
+        <WholesaleCta location="the_matcha_page" />
+      </div>
     </div>
   )
 }
