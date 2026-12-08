@@ -30,6 +30,73 @@ const takeoChawan = (name: string) =>
   `/images/journal/takeo_chawan_20260624/${name}` as const
 
 export const journalArticleMedia: Record<string, JournalArticleMedia> = {
+  "field-note-yame-matcha-2026": {
+  "hero": {
+    "src": "/images/journal/yame_20261127/01-p-002-000.jpg",
+    "aspectRatio": "1125 / 1500",
+    "captionJa": "十一月の茶畑。収穫は春でも、お茶づくりはそのずっと前から始まっています。",
+    "captionEn": "A tea field in November. The harvest comes in spring, but the work starts long before it.",
+    "captionZh": "十一月的茶園。採收雖在春天，製茶的工作卻早已開始。"
+  },
+  "figures": [
+    {
+      "src": "/images/journal/yame_20261127/02-p-004-001.jpg",
+      "aspectRatio": "1125 / 1500",
+      "captionJa": "十一月の茶の木には、白い花と実がついていました。",
+      "captionEn": "White flowers and seed pods on the tea plants in November.",
+      "captionZh": "十一月的茶樹上，開著白花、結著果實。",
+      "afterParagraph": 6
+    },
+    {
+      "src": "/images/journal/yame_20261127/03-p-006-002.jpg",
+      "aspectRatio": "1125 / 1500",
+      "captionJa": "品種、土壌、気温、降水量。条件が重なり合って、その年の個性が決まります。",
+      "captionEn": "Cultivar, soil, temperature, rainfall. The character of a year comes from how they overlap.",
+      "captionZh": "品種、土壤、氣溫、雨量。條件相疊，決定當年的個性。",
+      "afterParagraph": 15
+    },
+    {
+      "src": "/images/journal/yame_20261127/04-p-007-003.jpg",
+      "aspectRatio": "1000 / 1500",
+      "captionJa": "カフェでいただいた一品。お茶を飲む場所が、お茶を知る入口になっています。",
+      "captionEn": "A dish served at the cafe. A place to drink tea becomes a way into tea itself.",
+      "captionZh": "在咖啡館享用的一品。喝茶的場所，成為認識茶的入口。",
+      "afterParagraph": 19
+    },
+    {
+      "src": "/images/journal/yame_20261127/05-p-007-004.jpg",
+      "aspectRatio": "1000 / 1500",
+      "captionJa": "同じくカフェでいただいた一杯。",
+      "captionEn": "Another cup from the same visit to the cafe.",
+      "captionZh": "同樣在咖啡館享用的一杯。",
+      "afterParagraph": 19
+    },
+    {
+      "src": "/images/journal/yame_20261127/06-p-009-005.jpg",
+      "aspectRatio": "1500 / 1000",
+      "captionJa": "挽き上がったばかりの抹茶。粉にする工程まで、自社で手がけておられます。",
+      "captionEn": "Matcha just off the mill. The grinding is done in house.",
+      "captionZh": "剛磨好的抹茶。連粉碎工序都由自家完成。",
+      "afterParagraph": 33
+    },
+    {
+      "src": "/images/journal/yame_20261127/07-p-011-006.jpg",
+      "aspectRatio": "1125 / 1500",
+      "captionJa": "単一品種の八女抹茶。品種ごとの個性が、そのまま一服に出ます。",
+      "captionEn": "Single-cultivar Yame matcha. The character of each cultivar comes straight through in the bowl.",
+      "captionZh": "單一品種的八女抹茶。各品種的個性，直接呈現於一碗之中。",
+      "afterParagraph": 33
+    },
+    {
+      "src": "/images/journal/yame_20261127/08-p-014-007.jpg",
+      "aspectRatio": "1125 / 1500",
+      "captionJa": "十一月の八女の茶畑。八女抹茶も深蒸し茶も、この一枚の畑の一年から生まれます。",
+      "captionEn": "A Yame tea field in November. Both the matcha and the deep-steamed sencha come from a year in this one field.",
+      "captionZh": "十一月的八女茶園。八女抹茶與深蒸茶，皆源自這一片茶園的一年。",
+      "afterParagraph": 46
+    }
+  ]
+},
   "field-note-table-tea-20260705": {
   "hero": {
     "src": "/images/journal/table_tea_20260705/01-pouring.webp",

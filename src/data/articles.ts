@@ -26,6 +26,22 @@ export function getPublishedArticles(): Article[] {
 /** JOURNAL — 碾茶・抹茶の専門記事。将来 CMS / MDX へ。 */
 export const articles: Article[] = [
   {
+  "slug": "field-note-yame-matcha-2026",
+  "title": {
+    "ja": "福岡県八女の茶生産者を訪ねて — 八女抹茶と深蒸し茶のこと"
+  },
+  "excerpt": {
+    "ja": "福岡県八女の茶生産者を訪ねました。八女抹茶と碾茶、十年かけた深蒸し茶、そしてお茶を飲む場所をつくるという選択について。"
+  },
+  "category": {
+    "ja": "取材ノート",
+    "en": "Field Notes",
+    "zh": "採訪筆記"
+  },
+  "publishedAt": "2026-11-27",
+  "readMinutes": 8
+},
+  {
   "slug": "field-note-ekimae-rivet-20261114",
   "title": {
     "ja": "お茶と、人が集まる場所。駅前リベットを訪ねて。",
