@@ -275,7 +275,7 @@ const ja: Messages = {
       "松壽園は、抹茶・碾茶・ほうじ茶の業務用・輸出向け卸の窓口です。現地で出会った農家と製茶所のこだわりを、あなたの一杯へ。",
     lines:
       "飲料・烘焙・再販など、用途や量に合わせてご相談ください。",
-    replyNote: "1営業日以内に返信目標 →",
+    replyNote: "メールでのご相談 →",
     cta: "卸売・輸出のご相談",
   },
   homeMatchaGallery: {
@@ -630,7 +630,7 @@ const en: Messages = {
       "Shojuen is the B2B wholesale & export desk for matcha, tencha & hojicha — connecting craft from the field to your cup.",
     lines:
       "Beverage, baking, resale — tell us your use and volume; we're happy to discuss fit and samples.",
-    replyNote: "Reply within 1 business day →",
+    replyNote: "Or email us →",
     cta: "Wholesale & export inquiry",
   },
   homeMatchaGallery: {
@@ -971,7 +971,7 @@ const zh: Messages = {
     kicker: "【業務用・出口向】",
     body: "松壽園是抹茶・碾茶・焙茶的業務用・出口批發窗口。將現地遇見的農家與製茶所之堅持，送到您的一杯。",
     lines: "飲料・烘焙・再販等，依用途與數量歡迎洽詢。",
-    replyNote: "目標一個工作天內回覆 →",
+    replyNote: "或來信洽詢 →",
     cta: "批發・出口諮詢",
   },
   homeMatchaGallery: {
