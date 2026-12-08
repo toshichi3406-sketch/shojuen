@@ -33,17 +33,17 @@ export const siteSeo: Record<Locale, SeoText> = {
   ja: {
     title: "松壽園｜抹茶・碾茶・ほうじ茶の卸売・輸出",
     description:
-      "日本各地の抹茶・碾茶・ほうじ茶を、カフェ・ブランド・輸入事業者向けにご提案。用途、味、色、数量、ご予算に合わせて卸売・輸出をサポートします。",
+      "松壽園（SHOJUEN）は、宇治・八女・嬉野・鹿児島など日本各地の抹茶・碾茶・ほうじ茶を、カフェ、飲料・食品ブランド、輸入・卸売事業者向けにご提案する卸売・輸出の窓口です。用途、味、色、数量、ご予算に合わせて、サンプルから継続供給までご相談いただけます。",
   },
   en: {
     title: "SHOJUEN | Japanese Matcha, Tencha & Hojicha Wholesale",
     description:
-      "Japanese matcha, tencha and hojicha for cafes, brands, importers and distributors. Wholesale and export consultation based on use, flavor, color, volume and budget.",
+      "SHOJUEN supplies Japanese matcha, tencha and hojicha from Uji, Yame, Kagoshima and more to cafés, brands and importers, from first samples to ongoing export.",
   },
   zh: {
     title: "松壽園 SHOJUEN｜日本抹茶・碾茶・焙茶批發與出口",
     description:
-      "提供日本抹茶、碾茶與焙茶的批發與出口洽詢，服務咖啡館、品牌商、進口商與經銷商，並依用途、風味、色澤、採購量與預算協助選品。",
+      "松壽園 SHOJUEN 為咖啡館、飲品與食品品牌、進口商及經銷商，提供宇治、八女、嬉野、鹿兒島等日本各地的抹茶、碾茶與焙茶批發與出口服務。可依用途、風味、色澤、採購量與預算選品，從樣品到長期供貨皆可洽詢。",
   },
 }
 
@@ -52,126 +52,126 @@ const routeSeo: Record<SeoRoute, Record<Locale, SeoText>> = {
     ja: {
       title: "WHOLESALE · 抹茶・日本茶の卸売・輸出",
       description:
-        "カフェ、ブランド、輸入・卸売事業者向けに、抹茶・碾茶・ほうじ茶をご提案。小ロットのお試しから継続供給、輸出までご相談いただけます。",
+        "カフェ、飲料・製菓・食品ブランド、輸入・卸売事業者向けの、抹茶・碾茶・ほうじ茶の卸売・輸出窓口です。用途、味、色、数量、ご予算をお聞かせいただければ、産地や製法の異なる候補からサンプルを含めてご提案します。小ロットのお試しから継続供給・輸出までご相談いただけます。",
     },
     en: {
       title: "WHOLESALE · Japanese Matcha & Tea Wholesale",
       description:
-        "Japanese matcha, tencha and hojicha wholesale for cafes, brands, importers and distributors. From small test orders to ongoing export supply.",
+        "Japanese matcha, tencha and hojicha wholesale for cafés, brands and importers. Tell us your use, volume and budget for samples, small test orders and export.",
     },
     zh: {
       title: "WHOLESALE · 日本抹茶與茶葉批發・出口",
       description:
-        "提供咖啡館、品牌商、進口商與經銷商日本抹茶、碾茶與焙茶批發服務，可從小量測試開始，並洽談長期供貨與出口。",
+        "面向咖啡館、飲品・烘焙・食品品牌、進口商與經銷商的日本抹茶、碾茶與焙茶批發・出口窗口。請告訴我們用途、風味、色澤、採購量與預算，我們將從不同產地與製法中提出包含樣品的建議，可從小量測試開始，並洽談長期供貨與出口。",
     },
   },
   matcha: {
     ja: {
       title: "THE MATCHA · 抹茶図鑑",
       description:
-        "抹茶の産地、品種、製法、色、香り、味わいを紹介。用途に合う抹茶選びの参考になる情報を松壽園SHOJUENがまとめています。",
+        "抹茶図鑑。日本の抹茶について、産地、品種、覆下栽培、石臼挽きなどの製法、色、香り、味わいの違いを解説します。カフェのラテ用から茶道まで、用途に合う抹茶選びの参考になる情報を松壽園SHOJUENがまとめています。",
     },
     en: {
       title: "THE MATCHA · Japanese Matcha Guide",
       description:
-        "A practical guide to Japanese matcha origins, cultivars, production, color, aroma and flavor by SHOJUEN.",
+        "A practical guide to Japanese matcha: origins, cultivars, shade growing, stone milling, color, aroma and flavor, and choosing matcha for lattes or tea ceremony.",
     },
     zh: {
       title: "THE MATCHA · 日本抹茶指南",
       description:
-        "介紹日本抹茶的產地、品種、製法、色澤、香氣與風味，作為挑選適合用途之抹茶的參考。",
+        "日本抹茶指南。介紹日本抹茶的產地、品種、覆下栽培、石臼研磨等製法，以及色澤、香氣與風味的差異。從咖啡館拿鐵用到茶道，提供挑選適合用途之抹茶的參考。",
     },
   },
   chawan: {
     ja: {
       title: "CHAWAN · 抹茶椀カタログ",
       description:
-        "抹茶を楽しむための茶碗を紹介。作風や形、使い方を見ながら、松壽園SHOJUENが選んだ器をご覧いただけます。",
+        "抹茶を点てて楽しむための抹茶碗カタログ。有田の窯元でつくられた器を、釉薬の表情、形、大きさ、使い方とあわせて紹介します。松壽園SHOJUENが選んだ器をご覧いただけるほか、カフェや店舗でのお取り扱い、まとまった数量のご相談も承ります。",
     },
     en: {
       title: "CHAWAN · Japanese Matcha Bowls",
       description:
-        "A curated selection of Japanese matcha bowls, with notes on form, character and use.",
+        "Japanese matcha bowls made at a kiln in Arita, with notes on glaze, form, size and use. Shops and cafés can also inquire about wholesale and larger quantities.",
     },
     zh: {
       title: "CHAWAN · 日本抹茶碗",
       description:
-        "精選日本抹茶碗，從器形、風格與實際使用方式介紹每件器物的特色。",
+        "精選在佐賀有田窯元製作的日本抹茶碗，從釉色的表情、器形、尺寸到實際點茶時的使用方式逐一介紹。店舖與咖啡館的批發及較大數量採購，也歡迎洽詢。",
     },
   },
   producers: {
     ja: {
       title: "PRODUCERS · 生産者と産地",
       description:
-        "茶づくりに向き合う生産者や産地の背景を紹介。畑、品種、製茶など、現地で見たことを松壽園SHOJUENが記録します。",
+        "抹茶・碾茶づくりに向き合う生産者と産地を紹介します。茶園の土や標高、品種、覆下栽培、蒸しや石臼挽きなどの製茶工程まで、松壽園SHOJUENが現地を訪ねて見聞きしたことを記録しています。仕入れ先の背景を知りたい方にも。",
     },
     en: {
       title: "PRODUCERS · Tea Makers & Origins",
       description:
-        "Stories and field notes from Japanese tea producers and growing regions, covering gardens, cultivars and processing.",
+        "Field notes from Japanese matcha and tencha producers: soil, elevation, cultivars, shade growing and processing, recorded by SHOJUEN on visits to each region.",
     },
     zh: {
       title: "PRODUCERS · 茶農與產地",
       description:
-        "記錄日本茶農與產地的故事，從茶園、品種到製茶方式，分享現地所見與背景。",
+        "介紹致力於抹茶與碾茶製作的生產者與產地。從茶園的土壤、海拔、品種、覆下栽培，到蒸青與石臼研磨等製茶工序，記錄松壽園 SHOJUEN 走訪現地的所見所聞。",
     },
   },
   journal: {
     ja: {
       title: "JOURNAL",
       description:
-        "日本茶の産地、栽培、製茶、抹茶、茶道を、現地取材と実際の飲み比べを交えながら記録する松壽園SHOJUENのJournal。",
+        "松壽園SHOJUENのJournal。宇治・八女・嬉野・有田など産地への取材ノート、覆下栽培や品種、石臼挽きといった抹茶・碾茶の話、茶会や器の話まで、現地取材と実際の飲み比べを交えながら日本茶の文化を記録しています。",
     },
     en: {
       title: "JOURNAL",
       description:
-        "SHOJUEN field notes on Japanese tea origins, cultivation, processing, matcha and tea culture.",
+        "SHOJUEN Journal: field notes from Uji, Yame, Ureshino and Arita, plus matcha and tencha topics like shade growing and stone milling, tea gatherings and bowls.",
     },
     zh: {
       title: "JOURNAL",
       description:
-        "松壽園 SHOJUEN 的日本茶產地紀錄，分享栽培、製茶、抹茶與茶文化的現地觀察。",
+        "松壽園 SHOJUEN 的 Journal。收錄宇治、八女、嬉野、有田等產地的採訪筆記，覆下栽培、品種、石臼研磨等抹茶與碾茶的知識，以及茶會與器物的故事。",
     },
   },
   howTo: {
     ja: {
       title: "HOW TO · 抹茶の点て方・楽しみ方",
       description:
-        "薄茶・濃茶の基本から、湯温、抹茶量、茶筅の使い方まで。抹茶をおいしく楽しむための実践的なガイドです。",
+        "抹茶の点て方・楽しみ方のガイド。薄茶と濃茶の違い、湯温、抹茶と湯の量、茶筅の振り方といった基本から、抹茶ラテやソーダ割りなど今の飲み方まで、ご家庭やカフェで抹茶をおいしく楽しむための実践的なポイントをまとめています。",
     },
     en: {
       title: "HOW TO · Prepare & Enjoy Matcha",
       description:
-        "Practical guidance for preparing matcha, including usucha, koicha, water temperature, matcha quantity and whisking.",
+        "How to prepare matcha: usucha and koicha, water temperature, ratios, whisking with a chasen, and modern serves such as matcha lattes and soda.",
     },
     zh: {
       title: "HOW TO · 抹茶沖泡與品飲",
       description:
-        "從薄茶、濃茶到水溫、抹茶用量與茶筅使用方式，提供實用的抹茶沖泡指南。",
+        "抹茶沖泡與品飲指南。從薄茶與濃茶的差別、水溫、抹茶與水量、茶筅的刷法等基本功，到抹茶拿鐵、氣泡水調飲等現代喝法，整理在家或咖啡館享用美味抹茶的實用重點。",
     },
   },
   contact: {
     ja: {
       title: "CONTACT · お問い合わせ",
       description:
-        "松壽園SHOJUENへのお問い合わせ。卸売、輸出、商品、取引についてご相談ください。",
+        "松壽園SHOJUENへのお問い合わせページです。抹茶・碾茶・ほうじ茶の卸売や輸出、サンプルのご依頼、抹茶碗のお取り扱いなど、お気軽にご連絡ください。卸売のご相談は、用途と数量をお知らせいただくと、合う候補をご提案しやすくなります。",
     },
     en: {
       title: "CONTACT · SHOJUEN",
       description:
-        "Contact SHOJUEN about wholesale, export, products and business inquiries.",
+        "Contact SHOJUEN about matcha, tencha and hojicha wholesale, export, samples or matcha bowls. Sharing your use and volume helps us suggest the right options.",
     },
     zh: {
       title: "CONTACT · 聯絡松壽園",
       description:
-        "聯絡松壽園 SHOJUEN，洽詢批發、出口、商品與商務合作。",
+        "聯絡松壽園 SHOJUEN。歡迎洽詢日本抹茶、碾茶與焙茶的批發與出口、樣品需求，以及抹茶碗的採購。洽詢批發時，若能告知用途與數量，我們能更準確地提出建議。",
     },
   },
   singapore: {
     ja: {
       title: "Singapore · シンガポール向け抹茶・日本茶卸",
       description:
-        "シンガポールのカフェ、飲料ブランド、小売、輸入事業者向けに、抹茶・碾茶・ほうじ茶をご提案。用途、味、色、数量、ご予算に合わせて候補を絞ります。",
+        "シンガポールのカフェ、飲料ブランド、小売、輸入事業者向けに、日本各地の抹茶・碾茶・ほうじ茶をご提案します。用途、味、色、数量、ご予算に合わせて候補を絞り、サンプルから輸出・継続供給までご相談いただけます。",
     },
     en: {
       title: "Singapore · Japanese Matcha Wholesale",
@@ -181,7 +181,7 @@ const routeSeo: Record<SeoRoute, Record<Locale, SeoText>> = {
     zh: {
       title: "Singapore · 新加坡日本抹茶批發",
       description:
-        "面向新加坡咖啡館、飲品品牌、零售商與進口商的日本抹茶、碾茶與焙茶批發，依用途、風味、色澤、採購量與預算協助選品。",
+        "面向新加坡咖啡館、飲品品牌、零售商與進口商，提供日本各地的抹茶、碾茶與焙茶批發。依用途、風味、色澤、採購量與預算協助選品，從樣品到出口與長期供貨皆可洽詢。",
     },
   },
 }
