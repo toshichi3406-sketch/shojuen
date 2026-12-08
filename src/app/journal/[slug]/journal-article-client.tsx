@@ -109,7 +109,13 @@ export function JournalArticleClient({
         <div className="text-base leading-[1.95] text-foreground/90">
           {paragraphs.map((p, i) => (
             <Fragment key={i}>
-              <p className={i > 0 ? "mt-8" : undefined}>{p}</p>
+              {p.startsWith("## ") ? (
+                <h2 className={`text-xl font-semibold tracking-tight text-foreground${i > 0 ? " mt-12" : ""}`}>
+                  {p.slice(3)}
+                </h2>
+              ) : (
+                <p className={i > 0 ? "mt-8" : undefined}>{p}</p>
+              )}
               {figures.filter((f, index) => (f.afterParagraph ?? index) === i).map((f) => (
                 <Fragment key={f.src}>{renderFigure(f)}</Fragment>
               ))}
