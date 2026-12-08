@@ -28,10 +28,14 @@ export const articles: Article[] = [
   {
   "slug": "field-note-yame-matcha-2026",
   "title": {
-    "ja": "福岡県八女の茶生産者を訪ねて — 八女抹茶と深蒸し茶のこと"
+    "ja": "福岡県八女の茶生産者を訪ねて — 八女抹茶と深蒸し茶のこと",
+    "en": "Visiting a Tea Producer in Yame, Fukuoka: On Yame Matcha and Deep-Steamed Tea",
+    "zh": "走訪福岡縣八女的茶葉生產者——關於八女抹茶與深蒸茶"
   },
   "excerpt": {
-    "ja": "福岡県八女の茶生産者を訪ねました。八女抹茶と碾茶、十年かけた深蒸し茶、そしてお茶を飲む場所をつくるという選択について。"
+    "ja": "福岡県八女の茶生産者を訪ねました。八女抹茶と碾茶、十年かけた深蒸し茶、そしてお茶を飲む場所をつくるという選択について。",
+    "en": "We visited a tea producer in Yame, Fukuoka. On Yame matcha and tencha, a deep-steamed tea refined over ten years, and the choice to create a place to drink tea.",
+    "zh": "我們走訪了福岡縣八女的茶葉生產者。談八女抹茶與碾茶、花了十年研究的深蒸茶，以及打造喝茶之地的選擇。"
   },
   "category": {
     "ja": "取材ノート",
