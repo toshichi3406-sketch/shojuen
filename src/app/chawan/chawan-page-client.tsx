@@ -24,9 +24,9 @@ import {
 } from "@/data/chawan-catalog"
 import { getContactEmail } from "@/data/site-contact"
 import { FadeIn, FadeInItem, FadeInStagger } from "@/components/motion/fade-in"
-import { WholesaleCta } from "@/components/layout/wholesale-cta"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { trackLeadEvent } from "@/lib/lead-tracking"
 import { useLanguage } from "@/i18n/language-context"
 
 const HERO_IMG = "/images/chawan/room-garden.png"
@@ -39,6 +39,13 @@ const LEAD_IMG = chawanAtmosphere.dryingFoot
 const QUOTE_IMG = chawanAtmosphere.wheelTrimming
 /** CTA：横向き写真（縦写真は帯で見切れるため差し替え） */
 const CTA_IMG = chawanAtmosphere.katakuchiCrates
+
+/** CTA内の卸ページへのリンク文言 */
+const wholesaleLinkLabel = {
+  ja: "卸売のご案内",
+  en: "Wholesale details",
+  zh: "批發說明",
+} as const
 
 /** 雰囲気写真の代替テキスト（画像検索・読み上げ用） */
 const sceneAlt = {
@@ -644,11 +651,6 @@ export function ChawanPageClient() {
         </div>
       </section>
 
-      {/* ── Wholesale (shops & cafés) ───────────────────────── */}
-      <div className="mx-auto max-w-6xl px-6 pb-24 sm:pb-28">
-        <WholesaleCta location="chawan_page" topic="bowls" tone="dark" />
-      </div>
-
       {/* ── CTA (full-bleed landscape) ───────────────────────── */}
       <section className="relative flex min-h-[62vh] items-center justify-center overflow-hidden sm:min-h-[68vh]">
         <Image
@@ -686,6 +688,21 @@ export function ChawanPageClient() {
                 )}
               >
                 {m.chawanPage.ctaContact}
+              </Link>
+              <Link
+                href={hrefForLocale("/wholesale")}
+                onClick={() =>
+                  trackLeadEvent("wholesale_cta_click", {
+                    location: "chawan_cta",
+                    locale,
+                  })
+                }
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "rounded-full border-white/40 bg-transparent text-stone-100 no-underline hover:bg-white/10 hover:text-white"
+                )}
+              >
+                {wholesaleLinkLabel[locale]}
               </Link>
             </div>
           </FadeIn>
