@@ -80,12 +80,12 @@ const copy: Record<Locale, WholesaleCopy> = {
       "カフェ、ブランド、輸入・卸売事業者向けに、抹茶・碾茶・ほうじ茶をご提案します。産地や銘柄を先に決めるのではなく、用途、味、色、必要量、ご予算を伺いながら最適な選択肢を一緒に探します。",
     heroCta: "卸売・輸出について相談する",
     journalCta: "産地の記録を見る",
-    heroNote: "小ロットでのお試しから、継続的なお取引までご相談いただけます。",
-    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "SMALL LOT", "EXPORT"],
+    heroNote: "抹茶は1kgから卸せます。サンプルは有償で30gから。小さく試して、継続的なお取引までご相談いただけます。",
+    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "FROM 1 KG", "80+ MATCHAS", "17 COUNTRIES & REGIONS"],
     originKicker: "WHOLESALE APPROACH",
     originTitle: "用途に合わせて、選ぶ。",
     originBody:
-      "松壽園では、特定の農園や一つの産地に限定せず、現地での確認や飲み比べを重ねながら、用途と条件に合う茶をご提案しています。味や色だけでなく、必要量や価格、継続供給のしやすさまで含めて選びます。",
+      "松壽園では、特定の農園や一つの産地に限定せず、現地での確認や飲み比べを重ねながら、用途と条件に合う茶をご提案しています。味や色だけでなく、必要量や価格、継続供給のしやすさまで含めて選びます。扱う抹茶は80種類以上。これまで17の国と地域にお届けしてきました。",
     originPhotoCaption: "日本の茶産地",
     fieldPhotoCaption: "産地での記録",
     processKicker: "FROM FIELD TO PRODUCT",
@@ -152,7 +152,7 @@ const copy: Record<Locale, WholesaleCopy> = {
       },
       {
         title: "数量・サンプル",
-        body: "商品によっては、サンプルや小ロットから確認できます。継続供給を前提としたご相談にも対応します。",
+        body: "抹茶は1kgから卸せます。サンプルは有償で30gからお送りできます。継続供給を前提としたご相談にも対応します。",
       },
       {
         title: "価格・条件",
@@ -231,12 +231,12 @@ const copy: Record<Locale, WholesaleCopy> = {
       "Matcha, tencha and hojicha for cafes, brands, importers and distributors. We do not start with a grade name. We start with your use, flavor, color, volume and target price.",
     heroCta: "Start a wholesale inquiry",
     journalCta: "See our field notes",
-    heroNote: "From small test orders to ongoing wholesale supply.",
-    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "SMALL LOT", "EXPORT"],
+    heroNote: "Matcha wholesale from 1 kg. Paid samples from 30 g. Start small, then grow into ongoing supply.",
+    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "FROM 1 KG", "80+ MATCHAS", "17 COUNTRIES & REGIONS"],
     originKicker: "WHOLESALE APPROACH",
     originTitle: "Choose tea by the job it needs to do.",
     originBody:
-      "SHOJUEN is not a wholesale page for promoting one farm or one origin. We visit, taste and compare, then propose options around your use, flavor, color, volume and target price. The photography is here to show the background behind that work.",
+      "SHOJUEN is not a wholesale page for promoting one farm or one origin. We visit, taste and compare, then propose options around your use, flavor, color, volume and target price. We carry more than 80 matchas and have supplied buyers in 17 countries and regions.",
     originPhotoCaption: "Tea fields in Japan",
     fieldPhotoCaption: "Field notes from tea country",
     processKicker: "FROM FIELD TO PRODUCT",
@@ -303,7 +303,7 @@ const copy: Record<Locale, WholesaleCopy> = {
       },
       {
         title: "Volume & samples",
-        body: "Where available, samples or small test lots can be discussed before moving to ongoing supply.",
+        body: "Matcha is available from 1 kg, and paid samples from 30 g, so you can test before moving to ongoing supply.",
       },
       {
         title: "Pricing & terms",
@@ -366,12 +366,12 @@ const copy: Record<Locale, WholesaleCopy> = {
       "我們提供抹茶、碾茶與焙茶的批發與出口洽詢，服務咖啡館、品牌商、進口商與經銷商。不是先套用固定等級，而是依用途、風味、色澤、採購量與預算，一起篩選合適的選項。",
     heroCta: "洽詢批發與出口",
     journalCta: "查看產地紀錄",
-    heroNote: "可從小量測試開始，也歡迎洽談長期穩定供應。",
-    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "SMALL LOT", "EXPORT"],
+    heroNote: "抹茶批發1公斤起，付費樣品30克起。可從小量開始，也歡迎洽談長期穩定供應。",
+    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "FROM 1 KG", "80+ MATCHAS", "17 COUNTRIES & REGIONS"],
     originKicker: "WHOLESALE APPROACH",
     originTitle: "依用途，挑選真正合適的茶。",
     originBody:
-      "松壽園不侷限於單一茶園或產地。我們會實際了解產地與製茶現場，並透過品飲比較，依用途、風味、色澤、採購量、預算與供貨條件，提供適合的選擇。",
+      "松壽園不侷限於單一茶園或產地。我們會實際了解產地與製茶現場，並透過品飲比較，依用途、風味、色澤、採購量、預算與供貨條件，提供適合的選擇。目前經手的抹茶超過80種，已供貨至17個國家與地區。",
     originPhotoCaption: "日本茶產地",
     fieldPhotoCaption: "產地紀錄",
     processKicker: "FROM FIELD TO PRODUCT",
@@ -438,7 +438,7 @@ const copy: Record<Locale, WholesaleCopy> = {
       },
       {
         title: "數量與樣品",
-        body: "部分商品可先從樣品或小量測試開始，也可進一步討論長期穩定供貨。",
+        body: "抹茶1公斤起即可批發，付費樣品30克起，可先測試再進一步討論長期穩定供貨。",
       },
       {
         title: "價格與條件",

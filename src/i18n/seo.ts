@@ -50,19 +50,19 @@ export const siteSeo: Record<Locale, SeoText> = {
 const routeSeo: Record<SeoRoute, Record<Locale, SeoText>> = {
   wholesale: {
     ja: {
-      title: "WHOLESALE · 抹茶・日本茶の卸売・輸出",
+      title: "WHOLESALE · 抹茶・日本茶の卸売・輸出｜抹茶は1kgから",
       description:
-        "カフェ、飲料・製菓・食品ブランド、輸入・卸売事業者向けの、抹茶・碾茶・ほうじ茶の卸売・輸出窓口です。用途、味、色、数量、ご予算をお聞かせいただければ、産地や製法の異なる候補からサンプルを含めてご提案します。小ロットのお試しから継続供給・輸出までご相談いただけます。",
+        "カフェ、飲料・製菓・食品ブランド、輸入・卸売事業者向けの、抹茶・碾茶・ほうじ茶の卸売・輸出窓口です。用途、味、色、数量、ご予算をお聞かせいただければ、産地や製法の異なる候補からサンプルを含めてご提案します。抹茶は1kgから、サンプルは有償で30gから。80種類以上を扱い、17の国と地域への出荷実績があります。",
     },
     en: {
-      title: "WHOLESALE · Japanese Matcha & Tea Wholesale",
+      title: "WHOLESALE · Japanese Matcha Wholesale from 1 kg",
       description:
-        "Japanese matcha, tencha and hojicha wholesale for cafés, brands and importers. Tell us your use, volume and budget for samples, small test orders and export.",
+        "Japanese matcha wholesale from 1 kg, with paid samples from 30 g. 80+ matchas, supplied to 17 countries and regions. Tencha and hojicha too, for cafés, brands and importers.",
     },
     zh: {
-      title: "WHOLESALE · 日本抹茶與茶葉批發・出口",
+      title: "WHOLESALE · 日本抹茶批發・出口｜1公斤起",
       description:
-        "面向咖啡館、飲品・烘焙・食品品牌、進口商與經銷商的日本抹茶、碾茶與焙茶批發・出口窗口。請告訴我們用途、風味、色澤、採購量與預算，我們將從不同產地與製法中提出包含樣品的建議，可從小量測試開始，並洽談長期供貨與出口。",
+        "面向咖啡館、飲品・烘焙・食品品牌、進口商與經銷商的日本抹茶、碾茶與焙茶批發・出口窗口。請告訴我們用途、風味、色澤、採購量與預算，我們將從不同產地與製法中提出包含樣品的建議，抹茶1公斤起批發、付費樣品30克起，經手抹茶超過80種，已供貨至17個國家與地區。",
     },
   },
   matcha: {
