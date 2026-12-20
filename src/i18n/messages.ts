@@ -30,6 +30,7 @@ export type Messages = {
   footer: {
     aria: string
     blurb: string
+    newsletter: string
     rightsSuffix: string
   }
   hero: {
@@ -243,6 +244,7 @@ const ja: Messages = {
     aria: "フッター",
     blurb:
       "こだわった農家の抹茶・碾茶・ほうじ茶を、Journal を通じて国内外の業者様へ届けます。",
+    newsletter: "英語のニュースレター（Substack）：茶園と抹茶業界の現場から",
     rightsSuffix: ". All rights reserved.",
   },
   hero: {
@@ -606,6 +608,7 @@ const en: Messages = {
     aria: "Footer",
     blurb:
       "Matcha, tencha & hojicha from farmers and craftspeople we care about — delivered through our Journal.",
+    newsletter: "Our newsletter on Substack: letters from Japan's tea fields",
     rightsSuffix: ". All rights reserved.",
   },
   hero: {
@@ -951,6 +954,7 @@ const zh: Messages = {
     aria: "頁尾",
     blurb:
       "透過 Journal，將我們信賴的農家抹茶・碾茶・焙茶送達海內外業者。",
+    newsletter: "英文電子報（Substack）：來自日本茶園與抹茶業界的現場",
     rightsSuffix: ". All rights reserved.",
   },
   hero: {

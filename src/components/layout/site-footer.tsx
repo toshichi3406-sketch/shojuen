@@ -31,6 +31,16 @@ export function SiteFooter() {
                 {email}
               </a>
             </p>
+            <p className="text-sm">
+              <a
+                href="https://shojuen.substack.com"
+                target="_blank"
+                rel="noopener"
+                className="text-foreground underline underline-offset-4 hover:text-primary"
+              >
+                {m.footer.newsletter}
+              </a>
+            </p>
           </div>
           <nav
             className="grid grid-cols-2 gap-x-10 gap-y-2 sm:grid-cols-3"
