@@ -14,6 +14,10 @@ export type Article = {
   category: LocalizedText
   publishedAt: string
   readMinutes: number
+  /** 検索結果用のタイトル（ページ上の見出しは title のまま）。無い言語は title を使う。 */
+  seoTitle?: Partial<LocalizedText>
+  /** 検索結果用の説明文。無い言語は excerpt を使う。 */
+  seoDescription?: Partial<LocalizedText>
   /** true = journal 一覧・ホームから非表示。直リンクでプレビュー閲覧可。 */
   draft?: boolean
 }
@@ -27,6 +31,9 @@ export function getPublishedArticles(): Article[] {
 export const articles: Article[] = [
   {
   "slug": "field-note-yame-matcha-2026",
+    seoTitle: {
+      ja: "八女抹茶と深蒸し茶のこと — 福岡県八女の茶生産者を訪ねて",
+    },
   "title": {
     "ja": "福岡県八女の茶生産者を訪ねて — 八女抹茶と深蒸し茶のこと",
     "en": "Visiting a Tea Producer in Yame, Fukuoka: On Yame Matcha and Deep-Steamed Tea",
@@ -106,6 +113,13 @@ export const articles: Article[] = [
   },
   {
     slug: "field-note-ureshino-kamairi-2026",
+    seoTitle: {
+      ja: "嬉野抹茶（釜炒り抹茶）の取材ノート — 茶師四十三年の目と、三十年ぶりの出来",
+      en: "Ureshino Matcha: Pan-Fired Kamairi Matcha from Saga, Japan",
+    },
+    seoDescription: {
+      ja: "嬉野で釜炒り抹茶をつくるのは、いまやわずか三件。四十三年以上、水分と火力のバランスを見続けてきた茶師を訪ね、「三十年で一番」と聞いた今年の嬉野抹茶の出来と、毎日使える抹茶としての可能性を記録しました。",
+    },
     title: {
       ja: "嬉野で聞いた、釜炒り抹茶の話 — 四十三年の目と、三十年ぶりの出来",
       en: "Ureshino kamairi matcha — forty years of the craftsman's eye, and a harvest worth waiting for",
@@ -170,6 +184,13 @@ export const articles: Article[] = [
   },
   {
     slug: "koicha-usucha-foam-kinin",
+    seoTitle: {
+      ja: "濃茶と薄茶の違い — 濃茶の泡は立てない、薄茶の「きめ」と茶筅の本数",
+      en: "Koicha vs Usucha: Why Koicha Isn't Foamed, and How the Chasen Matters",
+    },
+    seoDescription: {
+      ja: "濃茶と薄茶は何が違うのか。濃茶は粘度と固形分濃度が高く、茶筅の動きは「解す」に近い。薄茶では細かな泡立ちが旨味の触感と一体になる。茶筅の穂数・硬さと湯の硬度の関係を、茶室での実測メモからまとめました。",
+    },
     title: {
       ja: "濃茶の泡は立てない：薄茶の「きめ」と茶筅の本数",
       en: "Koicha isn't foamed: usucha's fine texture and the chasen's prong count",

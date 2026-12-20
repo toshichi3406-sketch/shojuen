@@ -84,12 +84,12 @@ const routeSeo: Record<SeoRoute, Record<Locale, SeoText>> = {
   },
   chawan: {
     ja: {
-      title: "CHAWAN · 抹茶椀カタログ",
+      title: "CHAWAN · 有田焼の抹茶碗カタログ（佐賀）",
       description:
         "抹茶を点てて楽しむための抹茶碗カタログ。有田の窯元でつくられた器を、釉薬の表情、形、大きさ、使い方とあわせて紹介します。松壽園SHOJUENが選んだ器をご覧いただけるほか、カフェや店舗でのお取り扱い、まとまった数量のご相談も承ります。",
     },
     en: {
-      title: "CHAWAN · Japanese Matcha Bowls",
+      title: "CHAWAN · Handmade Arita Ware Matcha Bowls (Chawan)",
       description:
         "Japanese matcha bowls made at a kiln in Arita, with notes on glaze, form, size and use. Shops and cafés can also inquire about wholesale and larger quantities.",
     },

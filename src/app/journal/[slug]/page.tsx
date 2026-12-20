@@ -27,8 +27,9 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const cover = getArticleCoverImage(slug)
   const lang = (await searchParams).lang
   const articleLanguage = article.title.ko && (lang === "ko" || lang === "ja" || lang === "en") ? lang : undefined
-  const title = localize(article.title, articleLanguage ?? locale)
-  const description = localize(article.excerpt, articleLanguage ?? locale)
+  const pageLanguage = articleLanguage ?? locale
+  const title = article.seoTitle?.[pageLanguage] ?? localize(article.title, pageLanguage)
+  const description = article.seoDescription?.[pageLanguage] ?? localize(article.excerpt, pageLanguage)
 
   const base = buildLocalizedMetadata({
     locale,
