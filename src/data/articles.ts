@@ -97,6 +97,9 @@ export const articles: Article[] = [
 },
   {
     slug: "field-note-takeo-chawan-kiln",
+    seoDescription: {
+      en: "A field note from an Arita ware kiln in Saga, Japan: the owner's view of pottery as color in daily life, and the story of bowls named 2020 and 2021.",
+    },
     title: {
       ja: "佐賀の焼き物と、有田の窯元 — 抹茶椀を巡る取材ノート",
       en: "Saga pottery and an Arita workshop — a field note on matcha bowls",
@@ -119,6 +122,7 @@ export const articles: Article[] = [
     },
     seoDescription: {
       ja: "嬉野で釜炒り抹茶をつくるのは、いまやわずか三件。四十三年以上、水分と火力のバランスを見続けてきた茶師を訪ね、「三十年で一番」と聞いた今年の嬉野抹茶の出来と、毎日使える抹茶としての可能性を記録しました。",
+      en: "Only three makers in Ureshino, Saga still pan-fire their matcha. We visited a master of 40+ years who called this year's harvest the best in three decades.",
     },
     title: {
       ja: "嬉野で聞いた、釜炒り抹茶の話 — 四十三年の目と、三十年ぶりの出来",
@@ -136,6 +140,9 @@ export const articles: Article[] = [
   },
   {
     slug: "uji-tencha-shade-structure",
+    seoDescription: {
+      en: "How Uji growers shade tencha in stages: layers of black cloth, the southern opening, and light levels at the field edge, with notes from garden logs.",
+    },
     title: {
       ja: "宇治の覆下栽培：「陰影の階段」とテアニン蓄積の関係",
       en: "Uji shade growing: the “staircase of shade” and theanine accumulation",
@@ -152,6 +159,9 @@ export const articles: Article[] = [
   },
   {
     slug: "nishio-gokou-nitrogen",
+    seoDescription: {
+      en: "Nishio's Gokou tencha takes on a flower-like aroma when steaming heats the leaf evenly to its core. Its amino acids and aroma, read through tasting.",
+    },
     title: {
       ja: "西尾の「ごこう」碾茶：窒素同化と香気の「青芯」",
       en: "Nishio “Gokou” tencha: nitrogen assimilation and the green core of aroma",
@@ -168,6 +178,9 @@ export const articles: Article[] = [
   },
   {
     slug: "ishiusu-rpm-and-particle",
+    seoDescription: {
+      en: "Why matcha can feel gritty on the tongue: how stone-mill speed, friction heat and groove depth shape particle size, aroma and texture.",
+    },
     title: {
       ja: "石臼の回転数と粒度分布：「舌に残るザラつき」の正体",
       en: "Stone-mill RPM and particle distribution: the real cause of grit on the tongue",
@@ -190,6 +203,7 @@ export const articles: Article[] = [
     },
     seoDescription: {
       ja: "濃茶と薄茶は何が違うのか。濃茶は粘度と固形分濃度が高く、茶筅の動きは「解す」に近い。薄茶では細かな泡立ちが旨味の触感と一体になる。茶筅の穂数・硬さと湯の硬度の関係を、茶室での実測メモからまとめました。",
+      en: "Koicha vs usucha: why koicha is loosened, not foamed, and how chasen prong count, stiffness and water hardness shape usucha's fine foam.",
     },
     title: {
       ja: "濃茶の泡は立てない：薄茶の「きめ」と茶筅の本数",
@@ -207,6 +221,9 @@ export const articles: Article[] = [
   },
   {
     slug: "chakai-ichigo-ichie-modern",
+    seoDescription: {
+      en: "Ichigo ichie in modern tea: how a bowl's texture against matcha's deep green can ease a guest's nerves, from the field of modern cha-kaiseki.",
+    },
     title: {
       ja: "茶会の「一期一会」と、モダンな茶の湯の器選び",
       en: "“Ichigo ichie” at a tea gathering, and choosing vessels for a modern chanoyu",
