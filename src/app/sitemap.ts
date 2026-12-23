@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     articleDates.get(basePath) ??
     (basePath === "/journal" ? latestArticleDate : undefined)
 
-  return [...staticRoutes, ...articleRoutes].flatMap((basePath) =>
+  const localized: MetadataRoute.Sitemap = [...staticRoutes, ...articleRoutes].flatMap((basePath) =>
     locales.map((locale) => ({
       url: absoluteUrl(localizePath(basePath, locale)),
       ...(lastModifiedFor(basePath)
@@ -55,4 +55,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
               : 0.7,
     }))
   )
+
+  // 抹茶ギフトのオーダーメイド（静的HTML。言語切り替えの対象外）
+  const giftPages: MetadataRoute.Sitemap = ["/gift", "/gift/reason", "/gift/about", "/custom-gifts"].map((path) => ({
+    url: absoluteUrl(path),
+    changeFrequency: "monthly",
+    priority: path === "/gift" || path === "/custom-gifts" ? 0.8 : 0.6,
+  }))
+
+  return [...localized, ...giftPages]
 }

@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // 抹茶ギフトのオーダーメイド（静的HTML。日本語版 /gift と海外版 /custom-gifts は互いにリンクしない）
+  async rewrites() {
+    return [
+      { source: "/gift", destination: "/gift/index.html" },
+      { source: "/gift/reason", destination: "/gift/reason.html" },
+      { source: "/gift/about", destination: "/gift/about.html" },
+      { source: "/custom-gifts", destination: "/custom-gifts/index.html" },
+    ];
+  },
   async redirects() {
     return [
       { source: "/blog", destination: "/journal", permanent: true },
