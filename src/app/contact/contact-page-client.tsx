@@ -9,18 +9,28 @@ import { FadeIn } from "@/components/motion/fade-in"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useLanguage } from "@/i18n/language-context"
-import { getContactEmail } from "@/data/site-contact"
+import { getContactEmail, getWeb3FormsKey } from "@/data/site-contact"
 import { qualificationCopy } from "@/data/wholesale-inquiry"
 import { trackLeadEvent } from "@/lib/lead-tracking"
 
 
 const contactCopy = {
-  ja: { type: "お問い合わせの種類", wholesale: "卸売・仕入れの相談", general: "その他のお問い合わせ", name: "お名前・会社名", intro: "ご質問やご相談内容をお聞かせください。", messageRequired: "ご相談内容をご入力ください。" },
-  en: { type: "Inquiry type", wholesale: "Wholesale / sourcing", general: "Other inquiries", name: "Name / company", intro: "Please tell us your question or how we can help.", messageRequired: "Please enter your message." },
-  zh: { type: "諮詢類型", wholesale: "批發・採購諮詢", general: "其他諮詢", name: "姓名・公司名稱", intro: "請告訴我們您的問題或需求。", messageRequired: "請填寫諮詢內容。" },
+  ja: { type: "お問い合わせの種類", wholesale: "卸売・仕入れの相談", general: "その他のお問い合わせ", name: "お名前・会社名", intro: "ご質問やご相談内容をお聞かせください。", messageRequired: "ご相談内容をご入力ください。",
+    email: "メールアドレス", emailHelp: "ご返信はこのアドレスにお送りします。", sending: "送信しています…",
+    doneTitle: "送信しました", doneBody: "お問い合わせありがとうございます。内容を確認のうえ、入力いただいたメールアドレスにご返信します。",
+    error: "送信できませんでした。お手数ですが、下のメールアドレスへ直接お送りください。" },
+  en: { type: "Inquiry type", wholesale: "Wholesale / sourcing", general: "Other inquiries", name: "Name / company", intro: "Please tell us your question or how we can help.", messageRequired: "Please enter your message.",
+    email: "Email", emailHelp: "We will reply to this address.", sending: "Sending…",
+    doneTitle: "Thank you, your message has been sent", doneBody: "We have received your inquiry. We will review it and reply to the email address you entered.",
+    error: "Sorry, your message could not be sent. Please email us directly at the address below." },
+  zh: { type: "諮詢類型", wholesale: "批發・採購諮詢", general: "其他諮詢", name: "姓名・公司名稱", intro: "請告訴我們您的問題或需求。", messageRequired: "請填寫諮詢內容。",
+    email: "Email", emailHelp: "我們會回覆至此 Email。", sending: "傳送中…",
+    doneTitle: "已送出", doneBody: "感謝您的諮詢。我們確認內容後，會回覆至您填寫的 Email。",
+    error: "無法送出。造成不便敬請見諒，請直接寄信至下方的 Email。" },
 } as const
 
 type InquiryForm = {
+  email: string
   purpose: string
   stage: string
   initialOrder: string
@@ -36,6 +46,7 @@ type InquiryForm = {
 }
 
 const emptyForm: InquiryForm = {
+  email: "",
   purpose: "",
   stage: "",
   initialOrder: "",
@@ -96,7 +107,7 @@ export function ContactPageClient() {
 
   const basicMailto = `mailto:${email}?subject=${encodeURIComponent(mailSubject)}`
 
-  const formMailto = useMemo(() => {
+  const bodyLines = useMemo(() => {
     const lines = isGeneral ? [
       `${c.name}: ${form.company || "-"}`,
       "",
@@ -135,9 +146,8 @@ export function ContactPageClient() {
       )
     }
 
-    return `mailto:${email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(lines.join("\n"))}`
+    return lines
   }, [
-    email,
     form,
     isGeneral,
     c.name,
@@ -149,9 +159,41 @@ export function ContactPageClient() {
     chawanName,
     m.chawanPage.inquireItem,
     m.contactPage.form,
-    mailSubject,
     q,
   ])
+
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle")
+  const [honey, setHoney] = useState(false)
+  const location = fromWholesale ? "contact_wholesale_form" : fromChawan ? "contact_chawan_form" : "contact_form"
+
+  async function sendInquiry() {
+    if (status === "sending") return
+    setStatus("sending")
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: getWeb3FormsKey(),
+          subject: `[HP] ${mailSubject}`,
+          from_name: "松壽園 HP",
+          name: form.company || form.email,
+          email: form.email,
+          replyto: form.email,
+          message: [`Email: ${form.email}`, `Language: ${locale}`, `Page: ${typeof window !== "undefined" ? window.location.pathname + window.location.search : ""}`, "", ...bodyLines].join("\n"),
+          botcheck: honey,
+        }),
+      })
+      const data = (await res.json().catch(() => null)) as { success?: boolean } | null
+      if (!res.ok || !data?.success) throw new Error("send failed")
+      setStatus("done")
+      trackLeadEvent("inquiry_submit", { location, locale })
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    } catch {
+      setStatus("error")
+      trackLeadEvent("inquiry_submit_error", { location, locale })
+    }
+  }
 
   const updateField =
     (key: keyof InquiryForm) =>
@@ -212,21 +254,38 @@ export function ContactPageClient() {
       </FadeIn>
 
       <FadeIn className="mt-10" delay={0.05}>
+        {status === "done" ? (
+          <div role="status" className="rounded-[2rem] border border-primary/30 bg-primary/[0.04] p-6 sm:p-8">
+            <p className="font-heading text-xl font-medium text-foreground">{c.doneTitle}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.doneBody}</p>
+          </div>
+        ) : (
         <form
           className="grid gap-5 rounded-[2rem] border border-border bg-muted/20 p-5 sm:grid-cols-2 sm:p-7"
           onSubmit={(event) => {
             event.preventDefault()
-            trackLeadEvent("inquiry_mail_open", {
-              location: fromWholesale
-                ? "contact_wholesale_form"
-                : fromChawan
-                  ? "contact_chawan_form"
-                  : "contact_form",
-              locale,
-            })
-            window.location.href = formMailto
+            void sendInquiry()
           }}
         >
+          {/* 迷惑な自動送信よけ（人には見えない欄。ここに入力があると Web3Forms が捨てる） */}
+          <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden className="hidden"
+            checked={honey} onChange={(e) => setHoney(e.target.checked)} />
+          <label className="text-sm font-medium text-foreground">
+            {c.email}<span className="ml-2 text-xs text-primary">{q.required}</span>
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              required
+              onChange={updateField("email")}
+              className={fieldClass}
+              autoComplete="email"
+              inputMode="email"
+              aria-describedby="email-help"
+            />
+            <span id="email-help" className="mt-2 block text-xs font-normal text-muted-foreground">{c.emailHelp}</span>
+          </label>
+
           <label className="text-sm font-medium text-foreground">
             {isGeneral ? c.name : m.contactPage.form.company}{fromWholesale ? <span className="ml-2 text-xs text-primary">{q.required}</span> : <span className="ml-2 text-xs font-normal text-muted-foreground">{m.contactPage.form.optional}</span>}
             <input
@@ -351,19 +410,27 @@ export function ContactPageClient() {
           <div className="sm:col-span-2">
             <button
               type="submit"
+              disabled={status === "sending"}
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "w-full rounded-full sm:w-auto"
               )}
             >
               <MailIcon className="size-4 shrink-0" aria-hidden />
-              {m.contactPage.form.submit}
+              {status === "sending" ? c.sending : m.contactPage.form.submit}
             </button>
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              {m.contactPage.form.note}
-            </p>
+            {status === "error" ? (
+              <p role="alert" className="mt-3 text-sm leading-relaxed text-destructive">
+                {c.error}
+              </p>
+            ) : (
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                {m.contactPage.form.note}
+              </p>
+            )}
           </div>
         </form>
+        )}
       </FadeIn>
 
       <FadeIn className="mt-10" delay={0.08}>

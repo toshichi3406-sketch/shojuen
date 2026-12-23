@@ -327,8 +327,8 @@ const ja: Messages = {
       selectPlaceholder: "選択してください",
       useOptions: ["カフェ・ラテ", "薄茶・ストレート", "菓子・食品", "小売・自社ブランド", "輸入・卸売", "その他"],
       productOptions: ["抹茶", "碾茶", "ほうじ茶", "茶碗", "まだ決まっていない"],
-      submit: "入力内容でメールを作成",
-      note: "ボタンを押すと、お使いのメールアプリに入力内容が入った状態で開きます。",
+      submit: "この内容で送信する",
+      note: "送信ボタンを押すと、このページからそのまま送信されます。ご返信は入力いただいたメールアドレスにお送りします。",
     },
   },
   latest: {
@@ -683,8 +683,8 @@ const en: Messages = {
       selectPlaceholder: "Select",
       useOptions: ["Cafe / latte", "Straight tea", "Bakery / food", "Retail / own brand", "Import / distribution", "Other"],
       productOptions: ["Matcha", "Tencha", "Hojicha", "Chawan", "Not decided yet"],
-      submit: "Create email with these details",
-      note: "This opens your email app with the information filled in so you can review it before sending.",
+      submit: "Send inquiry",
+      note: "Your inquiry is sent directly from this page. We will reply to the email address you enter.",
     },
   },
   latest: {
@@ -1024,8 +1024,8 @@ const zh: Messages = {
       selectPlaceholder: "請選擇",
       useOptions: ["咖啡館 / 拿鐵", "薄茶 / 純飲", "烘焙 / 食品", "零售 / 自有品牌", "進口 / 經銷", "其他"],
       productOptions: ["抹茶", "碾茶", "焙茶", "抹茶碗", "尚未決定"],
-      submit: "帶入內容並開啟 Email",
-      note: "點擊後會開啟您的 Email App，並自動帶入上述內容，送出前仍可自行修改。",
+      submit: "送出諮詢",
+      note: "按下送出後，內容會直接從本頁送出。我們會回覆至您填寫的 Email。",
     },
   },
   latest: {
