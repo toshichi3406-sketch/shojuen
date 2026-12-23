@@ -355,6 +355,9 @@ body{font-size:17px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Google アナリティクス（HP本体と同じプロパティ・2026-12-24 追加） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1E63072RKZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-1E63072RKZ');</script>
 </head>
 <body>
 <header class="top">
@@ -531,6 +534,16 @@ body{font-size:17px}
   function tick(){if(reduce)return;var r=gl.getBoundingClientRect(),len=gl.offsetHeight-innerHeight,p=Math.min(Math.max(-r.top/len,0),1);var max=belt.scrollWidth-bw.clientWidth;belt.style.transform='translateX('+(-p*Math.max(max,0))+'px)';bar.style.width=(p*100)+'%'}
   addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
 })();
+</script>
+<script>
+/* 見積りボタンのクリックを数える（日本語版は /contact、海外版は mailto）。2026-12-24 追加 */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+  var h=a.getAttribute('href')||'';var type=h.indexOf('mailto:')===0?'mailto':(/^\/contact(\?|$)/.test(h)?'contact':'');if(!type)return;
+  var where=location.pathname+':'+(a.id||a.className||'link');
+  try{if(window.gtag)gtag('event','gift_quote_click',{event_location:where,link_type:type,site_locale:document.documentElement.lang||'',transport_type:'beacon'});}catch(_){}
+  try{if(window.va)va('event',{name:'gift_quote_click',data:{location:where,type:type}});}catch(_){}
+},true);
 </script>
 </body>
 </html>

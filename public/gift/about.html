@@ -370,6 +370,9 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad);font-family:var(
 @font-face{font-family:'fude2';src:url(data:font/woff2;base64,d09GMgABAAAAAAUQAA8AAAAACNQAAAS5AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFSHCoGYAA0EQgKhyyFVwE2AiQDCAsGAAQgBYM4ByAXJBgGG/IGUVRwkih+FMZtTtK2s99OFybpTpBo83T+297TIvjaW+s3M/sJIcfy1ClCdsGiz5IcQlEImx1b/rA7Bq7tsEomLuEeiaZpexFN+SudgTyz0MFJDoLazu3m4KS0B3L0D8Br/3M5/ce3Bf7zAz3SI/o3Jo3W8jEWSR7ocbQ9y8KigDlwzLbck7zSdstjIs9l0tQy91YCvV1FVTXbdx6faF7LAwvrW4FsYn2bd3Q07/EOj+Z9PnKw1oCkmGiqmd5qQFb0N9hwD4UxIv0R9aVipHLnmiKMzeiXCfsIXNspVJ/LjIY3Xj61ANaD+r5mmi0VGXVuraEArBVnKPl7XNQivU5fsE++ioum4Q2pXwNib532bf8Am7v+86HZq6cpL4MgIE1J/zBZg4SM4bI45GIyUyBKXR9qVcWzo0pAEaT7wjC0H22I7RBXzICaVr2yrygkqXrYBVAD+I6HTvAAxEGB5YdGDx4YjmzIo/sP71twYMHZ8zNYcyA+R2AOLgL40pgsviA90i/HP1KEB4GFB7oDuxqcWQ0mAiIIgPGFuEe6CAzABN6uBjwAwEwCk0nAF7SxBU0uJj33wBJpAR5y7kfAAxBvXY77yHrhkRDGglio9I29nKt6+IE2/0Dz4qVZRHRAkMPR4i3LYTiIzGmj23IwDMADWihKZLEgDJPmr4xAvFkNWLDjvgECIq0Ab31cD+OCXER6ZEa+jQdhfL70o0fRKAviXdXjH+yBSKfOHFeIK/4D27bPAxCwdSth8KrR+EM5BAHxoxtTRUMP7tug413y+Ig81h7Z2jNqhbZ1QSMzyvhYZMugFq+rC8LaH/5z8SVZpNM2TU7203MhNh4u4abqyegJMu2h9bj+8/b/5yaYYfXZwqHj3McIYiSJkD1yaRpNm6A95S4mJf4i5cjv5F3FS/HXzK4G/uykrg2uqXnJ0BwzbkPTHlQ6mSpM76kQUim76AVJWpAvzW5PhvaoidDIdDKB+FcJQrcxjfWUET145MYKT+GivoyhrXvZx5jKHjR1c0+qspkoncIgU1Iobm7oWBnQn0btsRCT/w+mipCUjnqEz2l2yZ1voeoT5i/Y7zJa6qVshOkUQdD8HyJXd9bJ6XeWCnFOMV1HUjO/9vrP0KcmGjQTUqoJWL0i3mx8sjxGL1AQY7gxlKSCHAFCUITi/88JQsQQLQFJhlG4SC4FkFAjEWy3AkKu2aaEqoctqoSpDLeBe9HpNyl+6u5S778/vpwWX5b49p6qo/y86sE1JpfKlrJnb4drxJu4/ugYbxcRYQhLOdx+iN5wD4BA9uTEod8XNmj/v3fObfjxBfOAf6Hv+mJnHc1FnqKRQFBedv6S23Y65UJAOkVPxih56e1q+3NwrJezKqL0QTcOhuG6MRnoK2YrfcNiug62jA21+xtTw8E2Lk8uoFNpIsRSiy21RD3HfZAVzogZdDqcJ1dimbhBW+LkiMYVCBGzSWHE83q3FlnkFj13kphg6BqXbWQfnUMIeYqFjmghPmVExGxuVL3ZaUHHYjlm1u5kqiay8AIzCy1uP7rOPgcfO53c3DGw+fRdxOI3+YWG3nWD1C1bElRAs763VGcMFj0d4dyeB9toet79AhRxNMRGAAAA) format('woff2');unicode-range:U+7AAF;font-display:block}</style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Google アナリティクス（HP本体と同じプロパティ・2026-12-24 追加） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1E63072RKZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-1E63072RKZ');</script>
 </head>
 <body>
 <header class="top">
@@ -450,6 +453,16 @@ footer{border-top:1px solid var(--line);padding:22px var(--pad);font-family:var(
   bg.addEventListener('click',function(){setMenu(mn.hidden)});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!mn.hidden){setMenu(false);bg.focus()}});
 })();
+</script>
+<script>
+/* 見積りボタンのクリックを数える（日本語版は /contact、海外版は mailto）。2026-12-24 追加 */
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+  var h=a.getAttribute('href')||'';var type=h.indexOf('mailto:')===0?'mailto':(/^\/contact(\?|$)/.test(h)?'contact':'');if(!type)return;
+  var where=location.pathname+':'+(a.id||a.className||'link');
+  try{if(window.gtag)gtag('event','gift_quote_click',{event_location:where,link_type:type,site_locale:document.documentElement.lang||'',transport_type:'beacon'});}catch(_){}
+  try{if(window.va)va('event',{name:'gift_quote_click',data:{location:where,type:type}});}catch(_){}
+},true);
 </script>
 </body>
 </html>
