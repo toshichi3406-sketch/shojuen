@@ -19,7 +19,7 @@ export const mainNav: NavRoute[] = [
   { href: "/", key: "home" },
   { href: "/the-matcha", key: "matcha" },
   { href: "/chawan", key: "chawan" },
-  { href: "/producers", key: "producers" },
+  { href: "/producers", key: "producers", comingSoon: true },
   { href: "/journal", key: "journal" },
   { href: "/how-to", key: "howTo" },
   { href: "/wholesale", key: "wholesale" },

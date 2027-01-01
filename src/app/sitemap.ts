@@ -11,7 +11,6 @@ const staticRoutes = [
   "/",
   "/the-matcha",
   "/chawan",
-  "/producers",
   "/journal",
   "/how-to",
   "/wholesale",

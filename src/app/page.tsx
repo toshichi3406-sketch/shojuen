@@ -4,7 +4,6 @@ import { WholesaleBanner } from "@/components/home/wholesale-banner"
 import { HomeClosingSection } from "@/components/home/home-closing-section"
 import { LatestArticles } from "@/components/home/latest-articles"
 import { MatchaVisualGallery } from "@/components/home/matcha-visual-gallery"
-import { ProducersPreview } from "@/components/home/producers-preview"
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
   const { hero } = await searchParams
@@ -16,7 +15,6 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <WholesaleBanner />
       <MatchaVisualGallery />
       <LatestArticles />
-      <ProducersPreview />
       <HomeClosingSection />
     </>
   )
