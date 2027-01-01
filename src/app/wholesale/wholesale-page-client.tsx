@@ -11,7 +11,7 @@ import { useLanguage } from "@/i18n/language-context"
 import type { Locale } from "@/i18n/types"
 import { cn } from "@/lib/utils"
 import { trackLeadEvent } from "@/lib/lead-tracking"
-import { FloatingInquiry, type FloatingInquiryCopy } from "@/components/wholesale/floating-inquiry"
+import { FloatingInquiry } from "@/components/wholesale/floating-inquiry"
 
 const otsuka = {
   hero: "/images/wholesale/otsuka-hero.jpg",
@@ -47,7 +47,7 @@ type WholesaleCopy = {
   scaleLead: string
   scaleTiers: readonly { figure: string; label: string; title: string; body: string }[]
   scaleNote: string
-  floating: FloatingInquiryCopy
+  floating: string
   processKicker: string
   processTitle: string
   processLead: string
@@ -123,7 +123,7 @@ const copy: Record<Locale, WholesaleCopy> = {
     ],
     scaleNote:
       "出せる量と時期は、品と収穫の状況によって変わります。新茶（一番茶）の前にご相談いただくと、量を確保しやすくなります。",
-    floating: { title: "卸・輸出のご相談", sub: "1kgのお試しから、月100kg以上まで。", cta: "相談する", pill: "卸の相談", close: "閉じる" },
+    floating: "相談する",
     processKicker: "FROM FIELD TO PRODUCT",
     processTitle: "畑から製茶まで、品質の背景を確かめる。",
     processLead:
@@ -306,7 +306,7 @@ const copy: Record<Locale, WholesaleCopy> = {
     ],
     scaleNote:
       "Available volume and timing depend on the tea and the harvest. Talking to us before the first flush (shincha) makes volume easier to secure.",
-    floating: { title: "Wholesale & export inquiries", sub: "From a 1 kg trial to 100 kg+ per month.", cta: "Start an inquiry", pill: "Inquire", close: "Close" },
+    floating: "Inquire",
     processKicker: "FROM FIELD TO PRODUCT",
     processTitle: "The photos are context. Your product is the focus.",
     processLead:
@@ -473,7 +473,7 @@ const copy: Record<Locale, WholesaleCopy> = {
     ],
     scaleNote:
       "可供應的數量與時期，會依商品與收成狀況而變動。在新茶（一番茶）之前洽詢，較容易確保用量。",
-    floating: { title: "批發與出口洽詢", sub: "從1公斤試用，到每月100公斤以上。", cta: "立即洽詢", pill: "洽詢批發", close: "關閉" },
+    floating: "洽詢",
     processKicker: "FROM FIELD TO PRODUCT",
     processTitle: "從茶園到製茶，了解影響品質的每個環節。",
     processLead:
@@ -1236,7 +1236,7 @@ export function WholesalePageClient() {
         </div>
       </section>
 
-      <FloatingInquiry href={contactHref} locale={locale} copy={t.floating} />
+      <FloatingInquiry href={contactHref} locale={locale} label={t.floating} />
     </div>
   )
 }
