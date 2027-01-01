@@ -113,10 +113,10 @@ const copy: Record<Locale, WholesaleCopy> = {
         body: "米国FDAの食品施設登録、ISO 22000、ハラール認証、EU向けの残留農薬検査報告など、輸出先で求められる書類がある品から選べます。対応する書類は品によって異なり、書類のある品の多くは10kgからです。",
       },
       {
-        figure: "年間",
+        figure: "100kg〜",
         label: "BULK / ANNUAL",
-        title: "年間で量を確保する",
-        body: "年間の使用量を伺い、複数の仕入れ先を組み合わせて継続供給の計画を立てます。碾茶のまとまった量もご相談ください。",
+        title: "大ロットを、年間で確保する",
+        body: "月100kg以上の継続供給にも対応します。年間の使用量を伺い、複数の仕入れ先を組み合わせて計画を立てます。碾茶のまとまった量もご相談ください。",
       },
     ],
     scaleNote:
@@ -228,7 +228,7 @@ const copy: Record<Locale, WholesaleCopy> = {
       {
         question: "大きなロットや、年間の継続供給にも対応できますか？",
         answer:
-          "はい。年間の使用量と用途を伺い、複数の産地・仕入れ先を組み合わせて計画を立てます。出せる量は品と収穫の状況で変わるため、新茶の前の早めのご相談をおすすめします。",
+          "はい。月100kg以上の継続供給にも対応します。年間の使用量と用途を伺い、複数の産地・仕入れ先を組み合わせて計画を立てます。出せる量は品と収穫の状況で変わるため、新茶の前の早めのご相談をおすすめします。",
       },
       {
         question: "小ロットからでも相談できますか？",
@@ -295,10 +295,10 @@ const copy: Record<Locale, WholesaleCopy> = {
         body: "Choose from teas with US FDA food facility registration, ISO 22000, halal certification or pesticide residue reports for EU buyers. Available documents vary by tea, and most documented teas start at 10 kg.",
       },
       {
-        figure: "Annual",
+        figure: "100 kg+",
         label: "BULK / ANNUAL",
-        title: "Secure volume for the year",
-        body: "Tell us your annual usage and we plan ongoing supply by combining sources. Larger volumes of tencha can also be discussed.",
+        title: "Bulk volume, secured for the year",
+        body: "We can supply 100 kg or more per month on an ongoing basis. Tell us your annual usage and we plan supply by combining sources. Larger volumes of tencha can also be discussed.",
       },
     ],
     scaleNote:
@@ -394,7 +394,7 @@ const copy: Record<Locale, WholesaleCopy> = {
       {
         question: "Can you handle large lots or year-round supply?",
         answer:
-          "Yes. We ask about your annual usage and use, then plan supply by combining several origins and suppliers. Volume depends on the tea and the harvest, so we recommend talking to us early, before the new season.",
+          "Yes. We can supply 100 kg or more per month on an ongoing basis. We ask about your annual usage and use, then plan supply by combining several origins and suppliers. Volume depends on the tea and the harvest, so we recommend talking to us early, before the new season.",
       },
       {
         question: "Can I start with a small order?",
@@ -461,10 +461,10 @@ const copy: Record<Locale, WholesaleCopy> = {
         body: "可從具備美國FDA食品設施登記、ISO 22000、清真認證，或供歐盟買家參考之農藥殘留檢驗報告的茶中挑選。可提供的文件依商品而異，附文件的商品多為10公斤起。",
       },
       {
-        figure: "全年",
+        figure: "100公斤起",
         label: "BULK / ANNUAL",
-        title: "確保全年用量",
-        body: "告訴我們全年用量，我們將組合多個貨源，規劃長期供應。較大量的碾茶也歡迎洽詢。",
+        title: "大批量，確保全年用量",
+        body: "每月100公斤以上的長期供應也能對應。告訴我們全年用量，我們將組合多個貨源規劃供應。較大量的碾茶也歡迎洽詢。",
       },
     ],
     scaleNote:
@@ -576,7 +576,7 @@ const copy: Record<Locale, WholesaleCopy> = {
       {
         question: "可以洽談大批量或全年穩定供應嗎？",
         answer:
-          "可以。我們會了解您的全年用量與用途，組合多個產地與貨源規劃供應。可供應量依商品與收成而異，建議在新茶季前及早洽詢。",
+          "可以。每月100公斤以上的長期供應也能對應。我們會了解您的全年用量與用途，組合多個產地與貨源規劃供應。可供應量依商品與收成而異，建議在新茶季前及早洽詢。",
       },
       {
         question: "可以從小量開始洽談嗎？",
