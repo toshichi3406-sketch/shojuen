@@ -30,6 +30,15 @@ const takeoChawan = (name: string) =>
   `/images/journal/takeo_chawan_20260624/${name}` as const
 
 export const journalArticleMedia: Record<string, JournalArticleMedia> = {
+  "mountain-tea-road": {
+    "hero": {
+      "src": "/images/journal/ureshino_20260620/02-tea-bushes.png",
+      "aspectRatio": "1024 / 682",
+      "captionJa": "手入れの行き届いた九州の茶畑。一年手を入れないだけで、茶の木は伸び放題になります。",
+      "captionEn": "A well-tended tea field in Kyushu. Left alone for a single year, tea plants quickly grow wild.",
+      "captionZh": "照料得宜的九州茶園。只要一年不照顧，茶樹就會恣意生長。"
+    }
+  },
   "field-note-yame-matcha-2026": {
   "hero": {
     "src": "/images/journal/yame_20261127/01-p-002-000.jpg",

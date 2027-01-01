@@ -49,9 +49,8 @@ export const articles: Article[] = [
     "en": "Growing Regions",
     "zh": "產地與栽培"
   },
-  "publishedAt": "2027-01-03",
-  "readMinutes": 5,
-  "draft": true
+  "publishedAt": "2027-01-01",
+  "readMinutes": 5
 },
   {
   "slug": "field-note-yame-matcha-2026",
