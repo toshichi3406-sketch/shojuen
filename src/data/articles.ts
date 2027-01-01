@@ -32,7 +32,14 @@ export const articles: Article[] = [
 {
   "slug": "mountain-tea-road",
   "seoTitle": {
-    "ja": "山の茶畑と農道の話 — 茶産地はひとつの大きな畑"
+    "ja": "抹茶の茶畑へ続く道 — 山あいの茶産地は、ひとつの大きな畑",
+    "en": "The Road to a Matcha Tea Field in the Mountains of Kyushu",
+    "zh": "通往抹茶茶園的路——九州山間的茶產地是一整片大茶園"
+  },
+  "seoDescription": {
+    "ja": "九州の山あいで、農薬を使わずに抹茶の原料となるお茶を育てる農家から聞いた「道」の話。茶産地がひとつの大きな畑である理由と、松壽園が抹茶を1kgから卸す理由。",
+    "en": "Why roads matter to matcha: a farmer in the mountains of Kyushu who grows tea for matcha without pesticides explains how a tea region works as one big shared field.",
+    "zh": "在九州山間不使用農藥、種植抹茶原料茶葉的農家，講述了「路」的故事。為什麼茶產地是一整片大茶園，以及松壽園從1公斤起批發抹茶的理由。"
   },
   "title": {
     "ja": "茶畑へ続く道 — 山あいの茶産地が、ひとつの大きな畑である理由",
