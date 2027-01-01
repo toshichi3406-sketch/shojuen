@@ -29,6 +29,30 @@ export function getPublishedArticles(): Article[] {
 
 /** JOURNAL — 碾茶・抹茶の専門記事。将来 CMS / MDX へ。 */
 export const articles: Article[] = [
+{
+  "slug": "mountain-tea-road",
+  "seoTitle": {
+    "ja": "山の茶畑と農道の話 — 茶産地はひとつの大きな畑"
+  },
+  "title": {
+    "ja": "茶畑へ続く道 — 山あいの茶産地が、ひとつの大きな畑である理由",
+    "en": "The Road to the Tea Field: Why a Mountain Tea Region Is One Big Field",
+    "zh": "通往茶園的路——為什麼山間茶產地是一整片大茶園"
+  },
+  "excerpt": {
+    "ja": "九州の山あいで、農薬を使わずにお茶を育てる農家から聞いた「道」の話。茶葉を運ぶ道は、産地のみんなでつくり、守ってきたものでした。",
+    "en": "A story about roads, told by a farmer who grows tea without pesticides in the mountains of Kyushu. The roads that carry the leaves were built and kept by the whole tea region together.",
+    "zh": "在九州山間不使用農藥種茶的農家，向我們講述了「路」的故事。運送茶葉的道路，是整個產地的人一起修建、一起守護的。"
+  },
+  "category": {
+    "ja": "産地と栽培",
+    "en": "Growing Regions",
+    "zh": "產地與栽培"
+  },
+  "publishedAt": "2027-01-03",
+  "readMinutes": 5,
+  "draft": true
+},
   {
   "slug": "field-note-yame-matcha-2026",
     seoTitle: {
