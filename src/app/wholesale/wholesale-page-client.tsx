@@ -19,6 +19,8 @@ const otsuka = {
   grinding: "/images/wholesale/otsuka-grinding.jpg",
 } as const
 
+const scalePhoto = "/images/journal/mountain_road_2027/02-valley-tea-fields.jpg"
+
 const ureshino = {
   field: "/images/journal/ureshino_20260620/01-tea-field-mist.png",
   rows: "/images/journal/ureshino_20260620/03-tea-garden-rows.png",
@@ -39,6 +41,11 @@ type WholesaleCopy = {
   originBody: string
   originPhotoCaption: string
   fieldPhotoCaption: string
+  scaleKicker: string
+  scaleTitle: string
+  scaleLead: string
+  scaleTiers: readonly { figure: string; label: string; title: string; body: string }[]
+  scaleNote: string
   processKicker: string
   processTitle: string
   processLead: string
@@ -80,14 +87,40 @@ const copy: Record<Locale, WholesaleCopy> = {
       "カフェ、ブランド、輸入・卸売事業者向けに、抹茶・碾茶・ほうじ茶をご提案します。産地や銘柄を先に決めるのではなく、用途、味、色、必要量、ご予算を伺いながら最適な選択肢を一緒に探します。",
     heroCta: "卸売・輸出について相談する",
     journalCta: "産地の記録を見る",
-    heroNote: "抹茶は1kgから卸せます。サンプルは有償で30gから。小さく試して、継続的なお取引までご相談いただけます。",
-    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "FROM 1 KG", "80+ MATCHAS", "17 COUNTRIES & REGIONS"],
+    heroNote: "抹茶は1kgから卸せます。サンプルは有償で30gから。大ロット・年間の継続供給もご相談いただけます。",
+    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "FROM 1 KG TO BULK", "80+ MATCHAS", "17 COUNTRIES & REGIONS"],
     originKicker: "WHOLESALE APPROACH",
     originTitle: "用途に合わせて、選ぶ。",
     originBody:
       "松壽園では、特定の農園や一つの産地に限定せず、現地での確認や飲み比べを重ねながら、用途と条件に合う茶をご提案しています。味や色だけでなく、必要量や価格、継続供給のしやすさまで含めて選びます。扱う抹茶は80種類以上。これまで17の国と地域にお届けしてきました。",
     originPhotoCaption: "日本の茶産地",
     fieldPhotoCaption: "産地での記録",
+    scaleKicker: "FROM 1 KG TO BULK",
+    scaleTitle: "1kgのお試しから、年間の継続供給まで。",
+    scaleLead:
+      "複数の産地・製茶会社と取引しているため、量と条件に合わせて仕入れ先を組み合わせられます。一つの産地で足りないときも、代わりの候補をご提案できます。",
+    scaleTiers: [
+      {
+        figure: "1kg〜",
+        label: "FROM 1 KG",
+        title: "小さく試す",
+        body: "抹茶は1kgから。有償サンプルで味と色を確かめてから、少量の仕入れで始められます。",
+      },
+      {
+        figure: "10kg〜",
+        label: "WITH DOCUMENTS",
+        title: "書類をそろえて仕入れる",
+        body: "米国FDAの食品施設登録、ISO 22000、ハラール認証、EU向けの残留農薬検査報告など、輸出先で求められる書類がある品から選べます。対応する書類は品によって異なり、書類のある品の多くは10kgからです。",
+      },
+      {
+        figure: "年間",
+        label: "BULK / ANNUAL",
+        title: "年間で量を確保する",
+        body: "年間の使用量を伺い、複数の仕入れ先を組み合わせて継続供給の計画を立てます。碾茶のまとまった量もご相談ください。",
+      },
+    ],
+    scaleNote:
+      "出せる量と時期は、品と収穫の状況によって変わります。新茶（一番茶）の前にご相談いただくと、量を確保しやすくなります。",
     processKicker: "FROM FIELD TO PRODUCT",
     processTitle: "畑から製茶まで、品質の背景を確かめる。",
     processLead:
@@ -193,6 +226,11 @@ const copy: Record<Locale, WholesaleCopy> = {
     faqTitle: "卸売・輸出について、よくあるご質問",
     faqs: [
       {
+        question: "大きなロットや、年間の継続供給にも対応できますか？",
+        answer:
+          "はい。年間の使用量と用途を伺い、複数の産地・仕入れ先を組み合わせて計画を立てます。出せる量は品と収穫の状況で変わるため、新茶の前の早めのご相談をおすすめします。",
+      },
+      {
         question: "小ロットからでも相談できますか？",
         answer:
           "はい。商品によって条件は異なりますが、小ロットやサンプルから試せるものもあります。まずは希望数量をお知らせください。",
@@ -231,14 +269,40 @@ const copy: Record<Locale, WholesaleCopy> = {
       "Matcha, tencha and hojicha for cafes, brands, importers and distributors. We do not start with a grade name. We start with your use, flavor, color, volume and target price.",
     heroCta: "Start a wholesale inquiry",
     journalCta: "See our field notes",
-    heroNote: "Matcha wholesale from 1 kg. Paid samples from 30 g. Start small, then grow into ongoing supply.",
-    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "FROM 1 KG", "80+ MATCHAS", "17 COUNTRIES & REGIONS"],
+    heroNote: "Matcha wholesale from 1 kg. Paid samples from 30 g. Bulk lots and year-round supply are welcome too.",
+    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "FROM 1 KG TO BULK", "80+ MATCHAS", "17 COUNTRIES & REGIONS"],
     originKicker: "WHOLESALE APPROACH",
     originTitle: "Choose tea by the job it needs to do.",
     originBody:
       "SHOJUEN is not a wholesale page for promoting one farm or one origin. We visit, taste and compare, then propose options around your use, flavor, color, volume and target price. We carry more than 80 matchas and have supplied buyers in 17 countries and regions.",
     originPhotoCaption: "Tea fields in Japan",
     fieldPhotoCaption: "Field notes from tea country",
+    scaleKicker: "FROM 1 KG TO BULK",
+    scaleTitle: "From a 1 kg trial to year-round supply.",
+    scaleLead:
+      "We work with several origins and tea processors, so we can combine sources to match your volume and requirements. When one origin runs short, we can propose alternatives.",
+    scaleTiers: [
+      {
+        figure: "1 kg",
+        label: "FROM 1 KG",
+        title: "Start small",
+        body: "Matcha from 1 kg. Check flavor and color with paid samples, then begin with a small order.",
+      },
+      {
+        figure: "10 kg+",
+        label: "WITH DOCUMENTS",
+        title: "Buy with the paperwork",
+        body: "Choose from teas with US FDA food facility registration, ISO 22000, halal certification or pesticide residue reports for EU buyers. Available documents vary by tea, and most documented teas start at 10 kg.",
+      },
+      {
+        figure: "Annual",
+        label: "BULK / ANNUAL",
+        title: "Secure volume for the year",
+        body: "Tell us your annual usage and we plan ongoing supply by combining sources. Larger volumes of tencha can also be discussed.",
+      },
+    ],
+    scaleNote:
+      "Available volume and timing depend on the tea and the harvest. Talking to us before the first flush (shincha) makes volume easier to secure.",
     processKicker: "FROM FIELD TO PRODUCT",
     processTitle: "The photos are context. Your product is the focus.",
     processLead:
@@ -328,6 +392,11 @@ const copy: Record<Locale, WholesaleCopy> = {
     faqTitle: "Common wholesale & export questions",
     faqs: [
       {
+        question: "Can you handle large lots or year-round supply?",
+        answer:
+          "Yes. We ask about your annual usage and use, then plan supply by combining several origins and suppliers. Volume depends on the tea and the harvest, so we recommend talking to us early, before the new season.",
+      },
+      {
         question: "Can I start with a small order?",
         answer:
           "Yes, depending on the product. Some teas can be tested with samples or a small lot first. Tell us the volume you have in mind and we can suggest practical options.",
@@ -366,14 +435,40 @@ const copy: Record<Locale, WholesaleCopy> = {
       "我們提供抹茶、碾茶與焙茶的批發與出口洽詢，服務咖啡館、品牌商、進口商與經銷商。不是先套用固定等級，而是依用途、風味、色澤、採購量與預算，一起篩選合適的選項。",
     heroCta: "洽詢批發與出口",
     journalCta: "查看產地紀錄",
-    heroNote: "抹茶批發1公斤起，付費樣品30克起。可從小量開始，也歡迎洽談長期穩定供應。",
-    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "FROM 1 KG", "80+ MATCHAS", "17 COUNTRIES & REGIONS"],
+    heroNote: "抹茶批發1公斤起，付費樣品30克起。也歡迎洽談大批量與全年穩定供應。",
+    trustLabels: ["MATCHA", "TENCHA", "HOJICHA", "FROM 1 KG TO BULK", "80+ MATCHAS", "17 COUNTRIES & REGIONS"],
     originKicker: "WHOLESALE APPROACH",
     originTitle: "依用途，挑選真正合適的茶。",
     originBody:
       "松壽園不侷限於單一茶園或產地。我們會實際了解產地與製茶現場，並透過品飲比較，依用途、風味、色澤、採購量、預算與供貨條件，提供適合的選擇。目前經手的抹茶超過80種，已供貨至17個國家與地區。",
     originPhotoCaption: "日本茶產地",
     fieldPhotoCaption: "產地紀錄",
+    scaleKicker: "FROM 1 KG TO BULK",
+    scaleTitle: "從1公斤試用，到全年穩定供應。",
+    scaleLead:
+      "我們與多個產地及製茶公司合作，可依採購量與條件組合貨源。單一產地不足時，也能提出替代選項。",
+    scaleTiers: [
+      {
+        figure: "1公斤起",
+        label: "FROM 1 KG",
+        title: "小量試用",
+        body: "抹茶1公斤起。可先以付費樣品確認風味與色澤，再從小量採購開始。",
+      },
+      {
+        figure: "10公斤起",
+        label: "WITH DOCUMENTS",
+        title: "附文件採購",
+        body: "可從具備美國FDA食品設施登記、ISO 22000、清真認證，或供歐盟買家參考之農藥殘留檢驗報告的茶中挑選。可提供的文件依商品而異，附文件的商品多為10公斤起。",
+      },
+      {
+        figure: "全年",
+        label: "BULK / ANNUAL",
+        title: "確保全年用量",
+        body: "告訴我們全年用量，我們將組合多個貨源，規劃長期供應。較大量的碾茶也歡迎洽詢。",
+      },
+    ],
+    scaleNote:
+      "可供應的數量與時期，會依商品與收成狀況而變動。在新茶（一番茶）之前洽詢，較容易確保用量。",
     processKicker: "FROM FIELD TO PRODUCT",
     processTitle: "從茶園到製茶，了解影響品質的每個環節。",
     processLead:
@@ -478,6 +573,11 @@ const copy: Record<Locale, WholesaleCopy> = {
     faqKicker: "FAQ",
     faqTitle: "批發與出口常見問題",
     faqs: [
+      {
+        question: "可以洽談大批量或全年穩定供應嗎？",
+        answer:
+          "可以。我們會了解您的全年用量與用途，組合多個產地與貨源規劃供應。可供應量依商品與收成而異，建議在新茶季前及早洽詢。",
+      },
       {
         question: "可以從小量開始洽談嗎？",
         answer:
@@ -792,6 +892,90 @@ export function WholesalePageClient() {
               </FadeIn>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden border-b border-border/70 bg-stone-950 text-white">
+        <div className="absolute inset-0">
+          <Image
+            src={scalePhoto}
+            alt={t.scaleTitle}
+            fill
+            sizes="100vw"
+            className="object-cover object-center opacity-80"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-stone-950/88 via-stone-950/55 to-stone-950/92"
+            aria-hidden
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-stone-950/70 via-transparent to-emerald-950/30"
+            aria-hidden
+          />
+        </div>
+
+        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-32">
+          <FadeIn>
+            <p className="text-xs font-medium uppercase tracking-[0.42em] text-emerald-100/90">
+              {t.scaleKicker}
+            </p>
+            <div className="mt-5 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+              <h2 className="font-heading text-3xl font-medium leading-[1.15] tracking-wide text-balance [word-break:auto-phrase] sm:text-5xl">
+                {t.scaleTitle}
+              </h2>
+              <p className="max-w-xl text-base leading-relaxed text-stone-300 sm:text-lg">
+                {t.scaleLead}
+              </p>
+            </div>
+          </FadeIn>
+
+          <div className="relative mt-16 lg:mt-24">
+            <div
+              className="absolute left-0 right-0 top-2 hidden h-px bg-gradient-to-r from-white/10 via-white/35 to-emerald-200/60 md:block"
+              aria-hidden
+            />
+            <div className="grid gap-12 md:grid-cols-3 md:gap-0">
+              {t.scaleTiers.map((tier, i) => (
+                <FadeIn key={tier.label} delay={i * 0.08}>
+                  <div
+                    className={cn(
+                      "relative border-t border-white/12 pt-6 md:border-t-0 md:pt-0 md:pr-10",
+                      i > 0 && "md:border-l md:border-white/12 md:pl-10"
+                    )}
+                  >
+                    <div className="relative z-10 flex h-4 items-center" aria-hidden>
+                      <span
+                        className={cn(
+                          "block rounded-full bg-emerald-100 shadow-[0_0_24px_rgba(167,243,208,0.45)]",
+                          i === 0 && "size-2",
+                          i === 1 && "size-3",
+                          i === 2 && "size-4"
+                        )}
+                      />
+                    </div>
+                    <p className="mt-8 font-heading text-5xl font-medium leading-none tracking-wide text-white sm:text-6xl">
+                      {tier.figure}
+                    </p>
+                    <p className="mt-6 font-mono text-[0.68rem] tracking-[0.24em] text-emerald-200/80">
+                      {tier.label}
+                    </p>
+                    <h3 className="mt-3 font-heading text-xl font-medium text-white sm:text-2xl">
+                      {tier.title}
+                    </h3>
+                    <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone-300">
+                      {tier.body}
+                    </p>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+
+          <FadeIn className="mt-16" delay={0.1}>
+            <p className="max-w-3xl border-t border-white/15 pt-5 text-xs leading-relaxed text-stone-400 sm:text-sm">
+              {t.scaleNote}
+            </p>
+          </FadeIn>
         </div>
       </section>
 
