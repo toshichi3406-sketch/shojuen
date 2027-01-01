@@ -32,12 +32,46 @@ const takeoChawan = (name: string) =>
 export const journalArticleMedia: Record<string, JournalArticleMedia> = {
   "mountain-tea-road": {
     "hero": {
-      "src": "/images/journal/ureshino_20260620/02-tea-bushes.png",
-      "aspectRatio": "1024 / 682",
-      "captionJa": "手入れの行き届いた九州の茶畑。一年手を入れないだけで、茶の木は伸び放題になります。",
-      "captionEn": "A well-tended tea field in Kyushu. Left alone for a single year, tea plants quickly grow wild.",
-      "captionZh": "照料得宜的九州茶園。只要一年不照顧，茶樹就會恣意生長。"
-    }
+      "src": "/images/journal/mountain_road_2027/01-field-path.jpg",
+      "aspectRatio": "1600 / 1066",
+      "captionJa": "山の際まで続く茶畑と、畝のあいだの道。",
+      "captionEn": "Tea rows running up to the edge of the mountain, with a path between them.",
+      "captionZh": "一直延伸到山邊的茶園，與茶畦之間的小路。"
+    },
+    "figures": [
+      {
+        "src": "/images/journal/mountain_road_2027/02-valley-tea-fields.jpg",
+        "aspectRatio": "1600 / 1066",
+        "captionJa": "谷の向こうの斜面にも、段々の茶畑が続いています。",
+        "captionEn": "Terraced tea fields continue on the slopes across the valley.",
+        "captionZh": "山谷對面的斜坡上，也延續著層層茶園。",
+        "afterParagraph": 0
+      },
+      {
+        "src": "/images/journal/mountain_road_2027/03-rolling-machine.jpg",
+        "aspectRatio": "1600 / 1066",
+        "captionJa": "茶工場の揉捻機（茶葉をもみこむ機械）。摘んだ茶葉は、数時間のうちに工場へ運ばれます。",
+        "captionEn": "A tea-rolling machine at a tea factory. Picked leaves must reach a factory like this within hours.",
+        "captionZh": "茶工廠的揉捻機。採下的茶葉必須在幾個小時內送到這樣的工廠。",
+        "afterParagraph": 4
+      },
+      {
+        "src": "/images/journal/mountain_road_2027/04-row-edge-clippings.jpg",
+        "aspectRatio": "1600 / 1066",
+        "captionJa": "畝の端に落ちた刈り込みのあと。茶の木は毎年手を入れることで、この形を保っています。",
+        "captionEn": "Clippings at the end of a row. Tea plants keep this shape only because they are pruned every year.",
+        "captionZh": "茶畦邊落下的修剪痕跡。茶樹正是因為每年修剪，才維持著這樣的形狀。",
+        "afterParagraph": 9
+      },
+      {
+        "src": "/images/journal/mountain_road_2027/05-trimmed-rows.jpg",
+        "aspectRatio": "1600 / 1066",
+        "captionJa": "きれいに刈りそろえられた茶畝。",
+        "captionEn": "Neatly trimmed rows of tea.",
+        "captionZh": "修剪整齊的茶畦。",
+        "afterParagraph": 12
+      }
+    ]
   },
   "field-note-yame-matcha-2026": {
   "hero": {
