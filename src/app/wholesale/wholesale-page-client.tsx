@@ -115,7 +115,7 @@ const copy: Record<Locale, WholesaleCopy> = {
       {
         figure: "100kg〜",
         label: "BULK / ANNUAL",
-        title: "大ロットを、年間で確保する",
+        title: "年間で大ロットを確保",
         body: "月100kg以上の継続供給にも対応します。年間の使用量を伺い、複数の仕入れ先を組み合わせて計画を立てます。碾茶のまとまった量もご相談ください。",
       },
     ],
